@@ -1,0 +1,1334 @@
+{
+  "name": "Força em casa · Retomada de 8 semanas",
+  "demo": false,
+  "exercises": [
+    {
+      "id": "squat",
+      "name": "Agachamento",
+      "muscles": "Glúteos e quadríceps",
+      "instructions": "Flexione joelhos e quadris e retorne em pé.",
+      "care": "Mantenha o pé todo apoiado e os joelhos na direção dos pés. Desça apenas até onde tiver controle.",
+      "optionalGear": "Halter leve junto ao peito, depois de dominar a execução livre."
+    },
+    {
+      "id": "bridge",
+      "name": "Ponte de glúteos",
+      "muscles": "Glúteos e posteriores",
+      "instructions": "De costas no chão, dobre os joelhos e eleve o quadril.",
+      "care": "Empurre o chão com os pés. Pare quando ombros, quadris e joelhos estiverem alinhados, sem arquear a lombar.",
+      "optionalGear": "Miniband leve acima dos joelhos. Mantenha os joelhos alinhados com os pés."
+    },
+    {
+      "id": "side",
+      "name": "Abdução lateral",
+      "muscles": "Glúteo médio",
+      "instructions": "Deite de lado, eleve a perna de cima e desça devagar.",
+      "care": "Mantenha um quadril sobre o outro e o joelho da perna de cima voltado para a frente. Faça os dois lados.",
+      "optionalGear": "Miniband leve acima dos joelhos ou caneleira leve, uma opção por vez."
+    },
+    {
+      "id": "wall",
+      "name": "Flexão na parede",
+      "muscles": "Peitoral e tríceps",
+      "instructions": "Apoie as mãos na parede, aproxime o peito e empurre.",
+      "care": "Apoie as mãos na altura do peito, um pouco além dos ombros. Flexione os cotovelos sem abri-los em excesso.",
+      "optionalGear": ""
+    },
+    {
+      "id": "bird",
+      "name": "Bird dog",
+      "muscles": "Abdômen e estabilizadores",
+      "instructions": "Em quatro apoios, estenda braço e perna opostos alternadamente.",
+      "care": "Evite rodar o tronco."
+    },
+    {
+      "id": "hinge",
+      "name": "Inclinação de quadril",
+      "muscles": "Glúteos e posteriores da coxa",
+      "instructions": "Flexione levemente os joelhos. Leve o quadril para trás, incline o tronco e volte a ficar em pé.",
+      "care": "Leve o quadril para trás, mantendo a coluna neutra. Pare ao sentir tensão leve atrás das coxas.",
+      "optionalGear": "Halteres leves perto das coxas, com os braços soltos."
+    },
+    {
+      "id": "calf",
+      "name": "Elevação de calcanhares",
+      "muscles": "Panturrilhas",
+      "instructions": "Eleve os calcanhares, pause e desça lentamente.",
+      "care": "Use a parede para se equilibrar. Suba e desça sem impulso.",
+      "optionalGear": "Um halter leve na mão livre, com a outra apoiada."
+    },
+    {
+      "id": "tap",
+      "name": "Toque alternado de calcanhar",
+      "muscles": "Abdômen e estabilizadores",
+      "instructions": "De costas, eleve as pernas com joelhos dobrados a 90°. Abaixe um calcanhar por vez e retorne.",
+      "care": "Reduza o alcance se a lombar começar a arquear."
+    },
+    {
+      "id": "kick",
+      "name": "Extensão de quadril em quatro apoios",
+      "muscles": "Glúteos e posteriores da coxa",
+      "instructions": "Com as mãos sob os ombros, eleve uma coxa mantendo o joelho dobrado. Volte e repita. Faça os dois lados.",
+      "care": "Eleve a coxa só até a linha do tronco, sem girar a pelve ou arquear a lombar.",
+      "optionalGear": "Caneleira leve se conseguir manter a pelve estável."
+    },
+    {
+      "id": "wraise",
+      "name": "Elevação em W",
+      "muscles": "Costas e ombros",
+      "instructions": "De bruços, forme um W com os braços, eleve as mãos e cotovelos alguns centímetros e retorne devagar.",
+      "care": "Aproxime suavemente as escápulas, com os ombros longe das orelhas. Eleve pouco os braços e mantenha o pescoço neutro.",
+      "optionalGear": ""
+    }
+  ],
+  "week": [
+    {
+      "name": "Glúteos e pernas",
+      "phase": "Adaptação",
+      "light": false,
+      "items": [
+        {
+          "id": "squat",
+          "sets": 1,
+          "reps": 6,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "bridge",
+          "sets": 1,
+          "reps": 6,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "side",
+          "sets": 1,
+          "reps": 4,
+          "rest": 90,
+          "perSide": true
+        },
+        {
+          "id": "calf",
+          "sets": 1,
+          "reps": 6,
+          "rest": 90,
+          "perSide": false
+        }
+      ]
+    },
+    {
+      "name": "Leve · Controle do tronco",
+      "phase": "Adaptação",
+      "light": true,
+      "items": [
+        {
+          "id": "bird",
+          "sets": 1,
+          "reps": 3,
+          "rest": 45,
+          "perSide": true
+        },
+        {
+          "id": "tap",
+          "sets": 1,
+          "reps": 3,
+          "rest": 45,
+          "perSide": true
+        }
+      ]
+    },
+    {
+      "name": "Tronco e membros superiores",
+      "phase": "Adaptação",
+      "light": false,
+      "items": [
+        {
+          "id": "wall",
+          "sets": 1,
+          "reps": 6,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "wraise",
+          "sets": 1,
+          "reps": 6,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "tap",
+          "sets": 1,
+          "reps": 4,
+          "rest": 90,
+          "perSide": true
+        },
+        {
+          "id": "bird",
+          "sets": 1,
+          "reps": 4,
+          "rest": 90,
+          "perSide": true
+        }
+      ]
+    },
+    null,
+    {
+      "name": "Glúteos e corpo inteiro",
+      "phase": "Adaptação",
+      "light": false,
+      "items": [
+        {
+          "id": "bridge",
+          "sets": 1,
+          "reps": 6,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "hinge",
+          "sets": 1,
+          "reps": 6,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "squat",
+          "sets": 1,
+          "reps": 6,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "kick",
+          "sets": 1,
+          "reps": 4,
+          "rest": 90,
+          "perSide": true
+        },
+        {
+          "id": "wall",
+          "sets": 1,
+          "reps": 6,
+          "rest": 90,
+          "perSide": false
+        }
+      ]
+    },
+    {
+      "name": "Leve · Técnica e equilíbrio",
+      "phase": "Adaptação",
+      "light": true,
+      "items": [
+        {
+          "id": "hinge",
+          "sets": 1,
+          "reps": 5,
+          "rest": 45,
+          "perSide": false
+        },
+        {
+          "id": "calf",
+          "sets": 1,
+          "reps": 5,
+          "rest": 45,
+          "perSide": false
+        }
+      ]
+    },
+    null,
+    {
+      "name": "Glúteos e pernas",
+      "phase": "Ritmo",
+      "light": false,
+      "items": [
+        {
+          "id": "squat",
+          "sets": 2,
+          "reps": 8,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "bridge",
+          "sets": 2,
+          "reps": 8,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "side",
+          "sets": 1,
+          "reps": 5,
+          "rest": 90,
+          "perSide": true
+        },
+        {
+          "id": "calf",
+          "sets": 1,
+          "reps": 8,
+          "rest": 90,
+          "perSide": false
+        }
+      ]
+    },
+    {
+      "name": "Leve · Controle do tronco",
+      "phase": "Ritmo",
+      "light": true,
+      "items": [
+        {
+          "id": "bird",
+          "sets": 1,
+          "reps": 3,
+          "rest": 45,
+          "perSide": true
+        },
+        {
+          "id": "tap",
+          "sets": 1,
+          "reps": 3,
+          "rest": 45,
+          "perSide": true
+        }
+      ]
+    },
+    {
+      "name": "Tronco e membros superiores",
+      "phase": "Ritmo",
+      "light": false,
+      "items": [
+        {
+          "id": "wall",
+          "sets": 2,
+          "reps": 8,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "wraise",
+          "sets": 2,
+          "reps": 8,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "tap",
+          "sets": 1,
+          "reps": 5,
+          "rest": 90,
+          "perSide": true
+        },
+        {
+          "id": "bird",
+          "sets": 1,
+          "reps": 5,
+          "rest": 90,
+          "perSide": true
+        }
+      ]
+    },
+    null,
+    {
+      "name": "Glúteos e corpo inteiro",
+      "phase": "Ritmo",
+      "light": false,
+      "items": [
+        {
+          "id": "bridge",
+          "sets": 2,
+          "reps": 8,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "hinge",
+          "sets": 2,
+          "reps": 8,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "squat",
+          "sets": 1,
+          "reps": 8,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "kick",
+          "sets": 1,
+          "reps": 5,
+          "rest": 90,
+          "perSide": true
+        },
+        {
+          "id": "wall",
+          "sets": 1,
+          "reps": 8,
+          "rest": 90,
+          "perSide": false
+        }
+      ]
+    },
+    {
+      "name": "Leve · Técnica e equilíbrio",
+      "phase": "Ritmo",
+      "light": true,
+      "items": [
+        {
+          "id": "hinge",
+          "sets": 1,
+          "reps": 5,
+          "rest": 45,
+          "perSide": false
+        },
+        {
+          "id": "calf",
+          "sets": 1,
+          "reps": 5,
+          "rest": 45,
+          "perSide": false
+        }
+      ]
+    },
+    null,
+    {
+      "name": "Glúteos e pernas",
+      "phase": "Consolidação",
+      "light": false,
+      "items": [
+        {
+          "id": "squat",
+          "sets": 2,
+          "reps": 9,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "bridge",
+          "sets": 2,
+          "reps": 9,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "side",
+          "sets": 2,
+          "reps": 6,
+          "rest": 90,
+          "perSide": true
+        },
+        {
+          "id": "calf",
+          "sets": 2,
+          "reps": 9,
+          "rest": 90,
+          "perSide": false
+        }
+      ]
+    },
+    {
+      "name": "Leve · Controle do tronco",
+      "phase": "Consolidação",
+      "light": true,
+      "items": [
+        {
+          "id": "bird",
+          "sets": 1,
+          "reps": 3,
+          "rest": 45,
+          "perSide": true
+        },
+        {
+          "id": "tap",
+          "sets": 1,
+          "reps": 3,
+          "rest": 45,
+          "perSide": true
+        }
+      ]
+    },
+    {
+      "name": "Tronco e membros superiores",
+      "phase": "Consolidação",
+      "light": false,
+      "items": [
+        {
+          "id": "wall",
+          "sets": 2,
+          "reps": 9,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "wraise",
+          "sets": 2,
+          "reps": 9,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "tap",
+          "sets": 2,
+          "reps": 6,
+          "rest": 90,
+          "perSide": true
+        },
+        {
+          "id": "bird",
+          "sets": 2,
+          "reps": 6,
+          "rest": 90,
+          "perSide": true
+        }
+      ]
+    },
+    null,
+    {
+      "name": "Glúteos e corpo inteiro",
+      "phase": "Consolidação",
+      "light": false,
+      "items": [
+        {
+          "id": "bridge",
+          "sets": 2,
+          "reps": 9,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "hinge",
+          "sets": 2,
+          "reps": 9,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "squat",
+          "sets": 2,
+          "reps": 9,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "kick",
+          "sets": 2,
+          "reps": 6,
+          "rest": 90,
+          "perSide": true
+        },
+        {
+          "id": "wall",
+          "sets": 2,
+          "reps": 9,
+          "rest": 90,
+          "perSide": false
+        }
+      ]
+    },
+    {
+      "name": "Leve · Técnica e equilíbrio",
+      "phase": "Consolidação",
+      "light": true,
+      "items": [
+        {
+          "id": "hinge",
+          "sets": 1,
+          "reps": 5,
+          "rest": 45,
+          "perSide": false
+        },
+        {
+          "id": "calf",
+          "sets": 1,
+          "reps": 5,
+          "rest": 45,
+          "perSide": false
+        }
+      ]
+    },
+    null,
+    {
+      "name": "Glúteos e pernas",
+      "phase": "Revisão",
+      "light": false,
+      "items": [
+        {
+          "id": "squat",
+          "sets": 2,
+          "reps": 8,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "bridge",
+          "sets": 2,
+          "reps": 8,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "side",
+          "sets": 2,
+          "reps": 5,
+          "rest": 90,
+          "perSide": true
+        },
+        {
+          "id": "calf",
+          "sets": 2,
+          "reps": 8,
+          "rest": 90,
+          "perSide": false
+        }
+      ]
+    },
+    {
+      "name": "Leve · Controle do tronco",
+      "phase": "Revisão",
+      "light": true,
+      "items": [
+        {
+          "id": "bird",
+          "sets": 1,
+          "reps": 3,
+          "rest": 45,
+          "perSide": true
+        },
+        {
+          "id": "tap",
+          "sets": 1,
+          "reps": 3,
+          "rest": 45,
+          "perSide": true
+        }
+      ]
+    },
+    {
+      "name": "Tronco e membros superiores",
+      "phase": "Revisão",
+      "light": false,
+      "items": [
+        {
+          "id": "wall",
+          "sets": 2,
+          "reps": 8,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "wraise",
+          "sets": 2,
+          "reps": 8,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "tap",
+          "sets": 2,
+          "reps": 5,
+          "rest": 90,
+          "perSide": true
+        },
+        {
+          "id": "bird",
+          "sets": 2,
+          "reps": 5,
+          "rest": 90,
+          "perSide": true
+        }
+      ]
+    },
+    null,
+    {
+      "name": "Glúteos e corpo inteiro",
+      "phase": "Revisão",
+      "light": false,
+      "items": [
+        {
+          "id": "bridge",
+          "sets": 2,
+          "reps": 8,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "hinge",
+          "sets": 2,
+          "reps": 8,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "squat",
+          "sets": 2,
+          "reps": 8,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "kick",
+          "sets": 2,
+          "reps": 5,
+          "rest": 90,
+          "perSide": true
+        },
+        {
+          "id": "wall",
+          "sets": 2,
+          "reps": 8,
+          "rest": 90,
+          "perSide": false
+        }
+      ]
+    },
+    {
+      "name": "Leve · Técnica e equilíbrio",
+      "phase": "Revisão",
+      "light": true,
+      "items": [
+        {
+          "id": "hinge",
+          "sets": 1,
+          "reps": 5,
+          "rest": 45,
+          "perSide": false
+        },
+        {
+          "id": "calf",
+          "sets": 1,
+          "reps": 5,
+          "rest": 45,
+          "perSide": false
+        }
+      ]
+    },
+    null,
+    {
+      "name": "Glúteos e pernas",
+      "phase": "Progressão",
+      "light": false,
+      "items": [
+        {
+          "id": "squat",
+          "sets": 2,
+          "reps": 10,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "bridge",
+          "sets": 2,
+          "reps": 10,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "side",
+          "sets": 2,
+          "reps": 6,
+          "rest": 90,
+          "perSide": true
+        },
+        {
+          "id": "calf",
+          "sets": 2,
+          "reps": 10,
+          "rest": 90,
+          "perSide": false
+        }
+      ]
+    },
+    {
+      "name": "Leve · Controle do tronco",
+      "phase": "Progressão",
+      "light": true,
+      "items": [
+        {
+          "id": "bird",
+          "sets": 1,
+          "reps": 3,
+          "rest": 45,
+          "perSide": true
+        },
+        {
+          "id": "tap",
+          "sets": 1,
+          "reps": 3,
+          "rest": 45,
+          "perSide": true
+        }
+      ]
+    },
+    {
+      "name": "Tronco e membros superiores",
+      "phase": "Progressão",
+      "light": false,
+      "items": [
+        {
+          "id": "wall",
+          "sets": 2,
+          "reps": 10,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "wraise",
+          "sets": 2,
+          "reps": 10,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "tap",
+          "sets": 2,
+          "reps": 6,
+          "rest": 90,
+          "perSide": true
+        },
+        {
+          "id": "bird",
+          "sets": 2,
+          "reps": 6,
+          "rest": 90,
+          "perSide": true
+        }
+      ]
+    },
+    null,
+    {
+      "name": "Glúteos e corpo inteiro",
+      "phase": "Progressão",
+      "light": false,
+      "items": [
+        {
+          "id": "bridge",
+          "sets": 2,
+          "reps": 10,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "hinge",
+          "sets": 2,
+          "reps": 10,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "squat",
+          "sets": 2,
+          "reps": 10,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "kick",
+          "sets": 2,
+          "reps": 6,
+          "rest": 90,
+          "perSide": true
+        },
+        {
+          "id": "wall",
+          "sets": 2,
+          "reps": 10,
+          "rest": 90,
+          "perSide": false
+        }
+      ]
+    },
+    {
+      "name": "Leve · Técnica e equilíbrio",
+      "phase": "Progressão",
+      "light": true,
+      "items": [
+        {
+          "id": "hinge",
+          "sets": 1,
+          "reps": 5,
+          "rest": 45,
+          "perSide": false
+        },
+        {
+          "id": "calf",
+          "sets": 1,
+          "reps": 5,
+          "rest": 45,
+          "perSide": false
+        }
+      ]
+    },
+    null,
+    {
+      "name": "Glúteos e pernas",
+      "phase": "Controle",
+      "light": false,
+      "items": [
+        {
+          "id": "squat",
+          "sets": 3,
+          "reps": 10,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "bridge",
+          "sets": 2,
+          "reps": 10,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "side",
+          "sets": 2,
+          "reps": 6,
+          "rest": 90,
+          "perSide": true
+        },
+        {
+          "id": "calf",
+          "sets": 2,
+          "reps": 10,
+          "rest": 90,
+          "perSide": false
+        }
+      ]
+    },
+    {
+      "name": "Leve · Controle do tronco",
+      "phase": "Controle",
+      "light": true,
+      "items": [
+        {
+          "id": "bird",
+          "sets": 1,
+          "reps": 3,
+          "rest": 45,
+          "perSide": true
+        },
+        {
+          "id": "tap",
+          "sets": 1,
+          "reps": 3,
+          "rest": 45,
+          "perSide": true
+        }
+      ]
+    },
+    {
+      "name": "Tronco e membros superiores",
+      "phase": "Controle",
+      "light": false,
+      "items": [
+        {
+          "id": "wall",
+          "sets": 3,
+          "reps": 10,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "wraise",
+          "sets": 2,
+          "reps": 10,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "tap",
+          "sets": 2,
+          "reps": 6,
+          "rest": 90,
+          "perSide": true
+        },
+        {
+          "id": "bird",
+          "sets": 2,
+          "reps": 6,
+          "rest": 90,
+          "perSide": true
+        }
+      ]
+    },
+    null,
+    {
+      "name": "Glúteos e corpo inteiro",
+      "phase": "Controle",
+      "light": false,
+      "items": [
+        {
+          "id": "bridge",
+          "sets": 3,
+          "reps": 10,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "hinge",
+          "sets": 2,
+          "reps": 10,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "squat",
+          "sets": 2,
+          "reps": 10,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "kick",
+          "sets": 2,
+          "reps": 6,
+          "rest": 90,
+          "perSide": true
+        },
+        {
+          "id": "wall",
+          "sets": 2,
+          "reps": 10,
+          "rest": 90,
+          "perSide": false
+        }
+      ]
+    },
+    {
+      "name": "Leve · Técnica e equilíbrio",
+      "phase": "Controle",
+      "light": true,
+      "items": [
+        {
+          "id": "hinge",
+          "sets": 1,
+          "reps": 5,
+          "rest": 45,
+          "perSide": false
+        },
+        {
+          "id": "calf",
+          "sets": 1,
+          "reps": 5,
+          "rest": 45,
+          "perSide": false
+        }
+      ]
+    },
+    null,
+    {
+      "name": "Glúteos e pernas",
+      "phase": "Força",
+      "light": false,
+      "items": [
+        {
+          "id": "squat",
+          "sets": 3,
+          "reps": 12,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "bridge",
+          "sets": 2,
+          "reps": 12,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "side",
+          "sets": 2,
+          "reps": 8,
+          "rest": 90,
+          "perSide": true
+        },
+        {
+          "id": "calf",
+          "sets": 2,
+          "reps": 12,
+          "rest": 90,
+          "perSide": false
+        }
+      ]
+    },
+    {
+      "name": "Leve · Controle do tronco",
+      "phase": "Força",
+      "light": true,
+      "items": [
+        {
+          "id": "bird",
+          "sets": 1,
+          "reps": 3,
+          "rest": 45,
+          "perSide": true
+        },
+        {
+          "id": "tap",
+          "sets": 1,
+          "reps": 3,
+          "rest": 45,
+          "perSide": true
+        }
+      ]
+    },
+    {
+      "name": "Tronco e membros superiores",
+      "phase": "Força",
+      "light": false,
+      "items": [
+        {
+          "id": "wall",
+          "sets": 3,
+          "reps": 12,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "wraise",
+          "sets": 2,
+          "reps": 12,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "tap",
+          "sets": 2,
+          "reps": 8,
+          "rest": 90,
+          "perSide": true
+        },
+        {
+          "id": "bird",
+          "sets": 2,
+          "reps": 8,
+          "rest": 90,
+          "perSide": true
+        }
+      ]
+    },
+    null,
+    {
+      "name": "Glúteos e corpo inteiro",
+      "phase": "Força",
+      "light": false,
+      "items": [
+        {
+          "id": "bridge",
+          "sets": 3,
+          "reps": 12,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "hinge",
+          "sets": 2,
+          "reps": 12,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "squat",
+          "sets": 2,
+          "reps": 12,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "kick",
+          "sets": 2,
+          "reps": 8,
+          "rest": 90,
+          "perSide": true
+        },
+        {
+          "id": "wall",
+          "sets": 2,
+          "reps": 12,
+          "rest": 90,
+          "perSide": false
+        }
+      ]
+    },
+    {
+      "name": "Leve · Técnica e equilíbrio",
+      "phase": "Força",
+      "light": true,
+      "items": [
+        {
+          "id": "hinge",
+          "sets": 1,
+          "reps": 5,
+          "rest": 45,
+          "perSide": false
+        },
+        {
+          "id": "calf",
+          "sets": 1,
+          "reps": 5,
+          "rest": 45,
+          "perSide": false
+        }
+      ]
+    },
+    null,
+    {
+      "name": "Glúteos e pernas",
+      "phase": "Revisão final",
+      "light": false,
+      "items": [
+        {
+          "id": "squat",
+          "sets": 2,
+          "reps": 10,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "bridge",
+          "sets": 2,
+          "reps": 10,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "side",
+          "sets": 2,
+          "reps": 6,
+          "rest": 90,
+          "perSide": true
+        },
+        {
+          "id": "calf",
+          "sets": 2,
+          "reps": 10,
+          "rest": 90,
+          "perSide": false
+        }
+      ]
+    },
+    {
+      "name": "Leve · Controle do tronco",
+      "phase": "Revisão final",
+      "light": true,
+      "items": [
+        {
+          "id": "bird",
+          "sets": 1,
+          "reps": 3,
+          "rest": 45,
+          "perSide": true
+        },
+        {
+          "id": "tap",
+          "sets": 1,
+          "reps": 3,
+          "rest": 45,
+          "perSide": true
+        }
+      ]
+    },
+    {
+      "name": "Tronco e membros superiores",
+      "phase": "Revisão final",
+      "light": false,
+      "items": [
+        {
+          "id": "wall",
+          "sets": 2,
+          "reps": 10,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "wraise",
+          "sets": 2,
+          "reps": 10,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "tap",
+          "sets": 2,
+          "reps": 6,
+          "rest": 90,
+          "perSide": true
+        },
+        {
+          "id": "bird",
+          "sets": 2,
+          "reps": 6,
+          "rest": 90,
+          "perSide": true
+        }
+      ]
+    },
+    null,
+    {
+      "name": "Glúteos e corpo inteiro",
+      "phase": "Revisão final",
+      "light": false,
+      "items": [
+        {
+          "id": "bridge",
+          "sets": 2,
+          "reps": 10,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "hinge",
+          "sets": 2,
+          "reps": 10,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "squat",
+          "sets": 2,
+          "reps": 10,
+          "rest": 90,
+          "perSide": false
+        },
+        {
+          "id": "kick",
+          "sets": 2,
+          "reps": 6,
+          "rest": 90,
+          "perSide": true
+        },
+        {
+          "id": "wall",
+          "sets": 2,
+          "reps": 10,
+          "rest": 90,
+          "perSide": false
+        }
+      ]
+    },
+    {
+      "name": "Leve · Técnica e equilíbrio",
+      "phase": "Revisão final",
+      "light": true,
+      "items": [
+        {
+          "id": "hinge",
+          "sets": 1,
+          "reps": 5,
+          "rest": 45,
+          "perSide": false
+        },
+        {
+          "id": "calf",
+          "sets": 1,
+          "reps": 5,
+          "rest": 45,
+          "perSide": false
+        }
+      ]
+    },
+    null
+  ]
+}

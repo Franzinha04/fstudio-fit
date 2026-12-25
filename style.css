@@ -79,3 +79,16 @@ input[type=date]{display:block;appearance:none}
 .timer{top:0;border-radius:14px;background:#17221d}
 @media(min-width:760px){body{padding-inline:36px}}
 h1 .title{font:inherit;color:inherit;letter-spacing:inherit;padding:0}
+#current{padding:13px;border-color:#436553}
+#current .timer{top:env(safe-area-inset-top);margin-top:8px;padding:8px 10px;background:#0c1411;box-shadow:0 2px 8px #10141155}
+.timer small{display:block;font-size:12px}
+#timer{font-weight:700;font-size:19px;font-variant-numeric:tabular-nums}
+#clock{padding:9px;color:var(--green)}
+.resting .timer{outline:1px solid var(--green)}
+#current video{display:block;height:min(28vh,260px);background:#182621}
+#current details{margin:9px 0;padding:10px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.fields label{margin:0;font-size:14px;min-width:0}
+.fields input,.fields select{padding:8px;margin-top:4px}
+form button:disabled{opacity:.45}
+@media(max-width:365px){#timer{font-size:15px}#clock{font-size:13px}}

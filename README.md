@@ -1,4 +1,4 @@
-# FStudio Fit 1.1
+# FStudio Fit 1.3
 
 PWA de uso pessoal. O programa incluído é demonstrativo, sem prescrição personalizada. Não há vídeos inclusos, contas, sincronização ou avaliação física.
 
@@ -18,7 +18,7 @@ O aviso de descanso usa o áudio e a vibração disponíveis no navegador. Mante
 
 ## Vídeos e atualização
 
-O pacote inclui miniaturas vetoriais e cinco animações 3D originais sem áudio, em arquivos fit-ID.mp4 na raiz. Para outros IDs, siga as instruções abaixo. Para oferecer um vídeo com autorização de distribuição, publique o arquivo em `videos/ID.mp4` (MP4 H.264 recomendado) e inclua o ID no array de `videos.json`. Mantenha as entradas existentes. Não publique gravações pessoais. O catálogo é baixado automaticamente e armazenado em cache conforme o espaço disponível. Arquivos do catálogo podem ser baixados novamente e ficam fora do backup. Vídeos locais antigos têm prioridade e continuam no IndexedDB e no backup.
+O pacote inclui miniaturas vetoriais e dez animações 3D originais sem áudio, em arquivos fit-ID.mp4 na raiz. Para outros IDs, siga as instruções abaixo. Para oferecer um vídeo com autorização de distribuição, publique o arquivo em `videos/ID.mp4` (MP4 H.264 recomendado) e inclua o ID no array de `videos.json`. Mantenha as entradas existentes. Não publique gravações pessoais. O catálogo é baixado automaticamente e armazenado em cache conforme o espaço disponível. Arquivos do catálogo podem ser baixados novamente e ficam fora do backup. Vídeos locais antigos têm prioridade e continuam no IndexedDB e no backup.
 
 Para atualizar a versão 1.0, substitua os arquivos na mesma origem e caminho, abra online e reabra o aplicativo após a atualização do Service Worker. Confira a versão em Ajustes. Não limpe o armazenamento.
 
@@ -30,7 +30,7 @@ Copie [programa.json](programa.json), edite em UTF-8 e use Ajustes → Importar 
 
 - `name` é o nome do programa e `demo` é um booleano que identifica demonstrações.
 - `exercises` é uma lista de objetos com textos obrigatórios não vazios. Use `id` único com 1 a 64 letras ASCII, dígitos, hífen ou sublinhado. Mantenha o ID apenas para o mesmo movimento. Inclua `name` (nome), `muscles` (músculos), `instructions` (execução) e `care` (cuidados).
-- `week` tem exatamente sete posições a partir do início do ciclo, repetidas oito vezes. Use `null` para descanso. Inclua pelo menos um treino com `name` e uma lista não vazia `items` na ordem de execução.
+- `week` aceita 56 dias explícitos como em ciclo.json ou sete posições a partir do início do ciclo, repetidas oito vezes. Use `null` para descanso. Inclua pelo menos um treino com `name` e uma lista não vazia `items` na ordem de execução.
 - Cada item referencia um exercício existente. Exemplo válido com duas séries de dez e descanso em segundos
 
 ```json
@@ -38,3 +38,11 @@ Copie [programa.json](programa.json), edite em UTF-8 e use Ajustes → Importar 
 ```
 
 Os números são inteiros. São aceitos de 1 a 50 séries, 1 a 999 repetições e 0 a 3600 segundos de descanso.
+
+## Força em casa
+
+Ative em Início durante a demonstração ou em Ajustes. O dia de ativação é o primeiro dia e pode ser ajustado. O programa geral usa o peso corporal. Os dias 1, 3 e 5 são de força. Os dias 2 e 6 são leves e opcionais. Descanse nos dias 4 e 7. O campo light identifica as sessões leves e optionalGear apresenta sugestões futuras sem alterar o treino. Nas semanas 4 e 8, reveja a dificuldade e a qualidade de execução. Não há progressão automática por desempenho.
+
+Em ciclo.json, phase identifica a etapa do treino. Quando perSide é true, complete ambos os lados antes de registrar uma série. Informe a quantidade por lado, sem somar.
+
+Na série ativa, toque em Iniciar série para medir o tempo. É possível pausar e retomar. O cronômetro da série é temporário. Concluir série inicia o descanso automático se houver outra série, inclusive na troca de exercício. Para antecipar a próxima série, toque em Pular descanso.

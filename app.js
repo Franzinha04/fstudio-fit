@@ -26,7 +26,7 @@ const str = v => typeof v==='string' && v.trim().length>0
 const idOK = v => str(v)&&/^[a-zA-Z0-9_-]{1,64}$/.test(v)
 const dayOK = d => str(d)&&/^\d{4}-\d\d-\d\d$/.test(d)&&shift(d,0)===d
 function validate(p){
- valid(str(p.name)&&typeof p.demo==='boolean'&&Array.isArray(p.exercises)&&Array.isArray(p.week)&&p.week.length===7&&p.week.some(Boolean))
+ valid(str(p.name)&&typeof p.demo==='boolean'&&Array.isArray(p.exercises)&&Array.isArray(p.week)&&[7,56].includes(p.week.length)&&p.week.some(Boolean))
  const ids=new Set()
  for(const x of p.exercises){
   valid(idOK(x.id)&&!ids.has(x.id)&&[x.name,x.instructions,x.muscles,x.care].every(str))
@@ -58,7 +58,7 @@ function save(next,media=[],clear=false){
 }
 const plan = d => {
  const n=diff(d,state.start)
- return n>=0&&n<56?state.program.week[n%7]:null
+ return n>=0&&n<56?state.program.week[n%state.program.week.length]:null
 }
 const session = d => state.logs.find(l=>l.day===d&&l.cycle===state.cycle)
 const total = w => w.items.reduce((n,i)=>n+i.sets,0)
@@ -74,10 +74,12 @@ function home(){
  return ` <div class="row"><h1>${btn(selected===today()?'Hoje':fmt(selected),'toggle','flat title')}</h1>${btn(icon('calendar')+' '+fullDate(selected),'toggle','flat')}</div>
  ${month?monthView():`<div class="week">${days.map((d,i)=>dayButton(d,'<small>'+weekdays[i]+'</small>')).join('')}</div>`}
   <section class="hero">${wave}<div class="tag">${selected===today()?'Treino de hoje':'Programação'}${state.program.demo?' · Demo':''}</div>
+ ${w?.phase?'<p>Semana '+(1+Math.floor(diff(selected,state.start)/7))+' · '+esc(w.phase)+'</p>':''}
  <h1>${w?esc(w.name):diff(selected,state.start)<0?'Fora do ciclo':diff(selected,state.start)>=56?'Ciclo encerrado':'Descanso'}</h1>
  <p>${w?w.items.length+' exercícios · '+total(w)+' séries':esc(state.program.name)}</p>
  ${btn(w?(complete(l)?'✓ Consultar treino':selected===today()?icon('play')+(l?' Continuar treino':' Iniciar treino'):'Ver treino '+icon('arrow')):'Ver treinos '+icon('arrow'),w?'open':'nav:1','primary wide')}</section>
  ${records(selected).filter(r=>r!==l||selected!==today()).map(logCard).join('')}
+ ${state.program.demo?cycleOffer():''}
  <div class="row"><h2>Progresso semanal</h2>${btn('Histórico '+icon('arrow'),'nav:2','flat')}</div>
  <section class="row" style="justify-content:start;gap:18px"><div class="ring" style="--fill:${100*done/(target||1)}%">${done}/${target}</div><div><b>Treinos concluídos</b><p>${fmt(start,{day:'numeric',month:'short'})} – ${fmt(days[6],{day:'numeric',month:'short'})}</p></div></section>
  <section><div class="row"><b>Ciclo de treino</b><em>Dia ${count} de 56</em></div><div class="track"><div style="width:${100*count/56}%"></div></div>
@@ -143,7 +145,7 @@ async function restore({version,state:s,media}){
   keys.add(key)
   valid(str(l.work.name)&&Array.isArray(l.work.items)&&l.work.items.every(i=>idOK(i.id)&&num(i.sets,50)&&num(i.rest,3600,0)&&num(i.reps,999)))
   valid(Array.isArray(l.entries)&&l.entries.length>0&&l.entries.length<=total(l.work)&&l.entries.every(e=>str(e.name)&&levels.includes(e.level)&&num(e.reps,999,0)))
-  if(l.cycle===s.cycle)valid(diff(l.day,s.start)>=0&&diff(l.day,s.start)<56&&JSON.stringify(l.work)===JSON.stringify(s.program.week[diff(l.day,s.start)%7]))
+  if(l.cycle===s.cycle)valid(diff(l.day,s.start)>=0&&diff(l.day,s.start)<56&&JSON.stringify(l.work)===JSON.stringify(s.program.week[diff(l.day,s.start)%s.program.week.length]))
  }
  const files=[]
  for(const [id,data] of media){
@@ -197,7 +199,7 @@ async function action(code,file){
   const current=state.logs.filter(l=>l.cycle===state.cycle)
   const changed=current.some(l=>{
    const n=diff(l.day,start)
-   return n<0||n>=56||JSON.stringify(l.work)!==JSON.stringify(state.program.week[n%7])
+   return n<0||n>=56||JSON.stringify(l.work)!==JSON.stringify(state.program.week[n%state.program.week.length])
   })
   if(changed&&!confirm('A nova agenda difere dos registros existentes. Iniciar outro ciclo mantendo o anterior no histórico?'))return
   await save({...state,start,seen:[],cycle:state.cycle+Number(changed)})
@@ -206,7 +208,9 @@ async function action(code,file){
   break
  }
  case 'seen':await save({...state,seen:[...state.seen,+v]});break
+ case 'clock':return toggleClock()
  case 'record':
+  if(restEnd()>Date.now())return
   enableSound()
   if(practice){
    const item=practice.items.flatMap(i=>Array(i.sets).fill(i))[practiceIndex++]
@@ -214,9 +218,10 @@ async function action(code,file){
    if(practiceIndex===total(practice))practice=null
   }else await record()
   break
+ case 'builtin':
  case 'program':
  case 'restart':{
-  const program=file?validate(JSON.parse(await file.text())):state.program
+  const program=a==='builtin'?validate(await (await fetch('ciclo.json')).json()):file?validate(JSON.parse(await file.text())):state.program
   if(confirm('Iniciar novo ciclo hoje com '+program.name+'? O histórico será preservado.')){
    await save({...state,program,start:today(),seen:[],cycle:state.cycle+1})
    page=0;selected=today()
@@ -228,9 +233,14 @@ async function action(code,file){
  case 'restore':await restore(JSON.parse(await file.text()));selected=today();break
  case 'calendar':return calendar()
  }
+ resetClock()
  await render()
  if(['nav','open','preview','log','single','practice','start','program','restart'].includes(a))scrollTo(0,0)
- if(a==='record')($('form')?.closest('section')||main).scrollIntoView({block:'center'})
+ if(['open','preview','single','practice','record','stop'].includes(a)){
+  const current=$('#current')
+  if(current)scrollTo(0,scrollY+current.getBoundingClientRect().top-10)
+  else scrollTo(0,0)
+ }
 }
 async function render(){
  urls.forEach(u=>URL.revokeObjectURL(u))
