@@ -1,5 +1,5 @@
 {
-  "name": "Força em casa · Retomada de 8 semanas",
+  "name": "Treino em casa · 8 semanas",
   "demo": false,
   "exercises": [
     {
@@ -7,32 +7,28 @@
       "name": "Agachamento",
       "muscles": "Glúteos e quadríceps",
       "instructions": "Flexione joelhos e quadris e retorne em pé.",
-      "care": "Mantenha o pé todo apoiado e os joelhos na direção dos pés. Desça apenas até onde tiver controle.",
-      "optionalGear": "Halter leve junto ao peito, depois de dominar a execução livre."
+      "care": "Mantenha o pé todo apoiado e os joelhos na direção dos pés. Desça apenas até onde tiver controle."
     },
     {
       "id": "bridge",
       "name": "Ponte de glúteos",
       "muscles": "Glúteos e posteriores",
       "instructions": "De costas no chão, dobre os joelhos e eleve o quadril.",
-      "care": "Empurre o chão com os pés. Pare quando ombros, quadris e joelhos estiverem alinhados, sem arquear a lombar.",
-      "optionalGear": "Miniband leve acima dos joelhos. Mantenha os joelhos alinhados com os pés."
+      "care": "Empurre o chão com os pés. Pare quando ombros, quadris e joelhos estiverem alinhados, sem arquear a lombar."
     },
     {
       "id": "side",
       "name": "Abdução lateral",
       "muscles": "Glúteo médio",
       "instructions": "Deite de lado, eleve a perna de cima e desça devagar.",
-      "care": "Mantenha um quadril sobre o outro e o joelho da perna de cima voltado para a frente. Faça os dois lados.",
-      "optionalGear": "Miniband leve acima dos joelhos ou caneleira leve, uma opção por vez."
+      "care": "Mantenha um quadril sobre o outro e o joelho da perna de cima voltado para a frente. Faça os dois lados."
     },
     {
       "id": "wall",
       "name": "Flexão na parede",
       "muscles": "Peitoral e tríceps",
       "instructions": "Apoie as mãos na parede, aproxime o peito e empurre.",
-      "care": "Apoie as mãos na altura do peito, um pouco além dos ombros. Flexione os cotovelos sem abri-los em excesso.",
-      "optionalGear": ""
+      "care": "Apoie as mãos na altura do peito, um pouco além dos ombros. Flexione os cotovelos sem abri-los em excesso."
     },
     {
       "id": "bird",
@@ -46,16 +42,14 @@
       "name": "Inclinação de quadril",
       "muscles": "Glúteos e posteriores da coxa",
       "instructions": "Flexione levemente os joelhos. Leve o quadril para trás, incline o tronco e volte a ficar em pé.",
-      "care": "Leve o quadril para trás, mantendo a coluna neutra. Pare ao sentir tensão leve atrás das coxas.",
-      "optionalGear": "Halteres leves perto das coxas, com os braços soltos."
+      "care": "Leve o quadril para trás, mantendo a coluna neutra. Pare ao sentir tensão leve atrás das coxas."
     },
     {
       "id": "calf",
       "name": "Elevação de calcanhares",
       "muscles": "Panturrilhas",
       "instructions": "Eleve os calcanhares, pause e desça lentamente.",
-      "care": "Use a parede para se equilibrar. Suba e desça sem impulso.",
-      "optionalGear": "Um halter leve na mão livre, com a outra apoiada."
+      "care": "Use a parede para se equilibrar. Suba e desça sem impulso."
     },
     {
       "id": "tap",
@@ -69,16 +63,14 @@
       "name": "Extensão de quadril em quatro apoios",
       "muscles": "Glúteos e posteriores da coxa",
       "instructions": "Com as mãos sob os ombros, eleve uma coxa mantendo o joelho dobrado. Volte e repita. Faça os dois lados.",
-      "care": "Eleve a coxa só até a linha do tronco, sem girar a pelve ou arquear a lombar.",
-      "optionalGear": "Caneleira leve se conseguir manter a pelve estável."
+      "care": "Eleve a coxa só até a linha do tronco, sem girar a pelve ou arquear a lombar."
     },
     {
       "id": "wraise",
       "name": "Elevação em W",
       "muscles": "Costas e ombros",
       "instructions": "De bruços, forme um W com os braços, eleve as mãos e cotovelos alguns centímetros e retorne devagar.",
-      "care": "Aproxime suavemente as escápulas, com os ombros longe das orelhas. Eleve pouco os braços e mantenha o pescoço neutro.",
-      "optionalGear": ""
+      "care": "Aproxime suavemente as escápulas, com os ombros longe das orelhas. Eleve pouco os braços e mantenha o pescoço neutro."
     }
   ],
   "week": [
@@ -89,31 +81,38 @@
       "items": [
         {
           "id": "squat",
-          "sets": 1,
-          "reps": 6,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
           "id": "bridge",
-          "sets": 1,
-          "reps": 6,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
           "id": "side",
-          "sets": 1,
-          "reps": 4,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": true
         },
         {
           "id": "calf",
-          "sets": 1,
-          "reps": 6,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
+        },
+        {
+          "id": "tap",
+          "sets": 3,
+          "reps": 15,
+          "rest": 90,
+          "perSide": true
         }
       ]
     },
@@ -145,31 +144,38 @@
       "items": [
         {
           "id": "wall",
-          "sets": 1,
-          "reps": 6,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
           "id": "wraise",
-          "sets": 1,
-          "reps": 6,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
-          "id": "tap",
-          "sets": 1,
-          "reps": 4,
+          "id": "bird",
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": true
         },
         {
-          "id": "bird",
-          "sets": 1,
-          "reps": 4,
+          "id": "tap",
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": true
+        },
+        {
+          "id": "hinge",
+          "sets": 3,
+          "reps": 15,
+          "rest": 90,
+          "perSide": false
         }
       ]
     },
@@ -181,36 +187,36 @@
       "items": [
         {
           "id": "bridge",
-          "sets": 1,
-          "reps": 6,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
           "id": "hinge",
-          "sets": 1,
-          "reps": 6,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
           "id": "squat",
-          "sets": 1,
-          "reps": 6,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
           "id": "kick",
-          "sets": 1,
-          "reps": 4,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": true
         },
         {
           "id": "wall",
-          "sets": 1,
-          "reps": 6,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         }
@@ -245,31 +251,38 @@
       "items": [
         {
           "id": "squat",
-          "sets": 2,
-          "reps": 8,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
           "id": "bridge",
-          "sets": 2,
-          "reps": 8,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
           "id": "side",
-          "sets": 1,
-          "reps": 5,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": true
         },
         {
           "id": "calf",
-          "sets": 1,
-          "reps": 8,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
+        },
+        {
+          "id": "tap",
+          "sets": 3,
+          "reps": 15,
+          "rest": 90,
+          "perSide": true
         }
       ]
     },
@@ -301,31 +314,38 @@
       "items": [
         {
           "id": "wall",
-          "sets": 2,
-          "reps": 8,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
           "id": "wraise",
-          "sets": 2,
-          "reps": 8,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
-          "id": "tap",
-          "sets": 1,
-          "reps": 5,
+          "id": "bird",
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": true
         },
         {
-          "id": "bird",
-          "sets": 1,
-          "reps": 5,
+          "id": "tap",
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": true
+        },
+        {
+          "id": "hinge",
+          "sets": 3,
+          "reps": 15,
+          "rest": 90,
+          "perSide": false
         }
       ]
     },
@@ -337,36 +357,36 @@
       "items": [
         {
           "id": "bridge",
-          "sets": 2,
-          "reps": 8,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
           "id": "hinge",
-          "sets": 2,
-          "reps": 8,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
           "id": "squat",
-          "sets": 1,
-          "reps": 8,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
           "id": "kick",
-          "sets": 1,
-          "reps": 5,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": true
         },
         {
           "id": "wall",
-          "sets": 1,
-          "reps": 8,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         }
@@ -401,31 +421,38 @@
       "items": [
         {
           "id": "squat",
-          "sets": 2,
-          "reps": 9,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
           "id": "bridge",
-          "sets": 2,
-          "reps": 9,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
           "id": "side",
-          "sets": 2,
-          "reps": 6,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": true
         },
         {
           "id": "calf",
-          "sets": 2,
-          "reps": 9,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
+        },
+        {
+          "id": "tap",
+          "sets": 3,
+          "reps": 15,
+          "rest": 90,
+          "perSide": true
         }
       ]
     },
@@ -457,31 +484,38 @@
       "items": [
         {
           "id": "wall",
-          "sets": 2,
-          "reps": 9,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
           "id": "wraise",
-          "sets": 2,
-          "reps": 9,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
-          "id": "tap",
-          "sets": 2,
-          "reps": 6,
+          "id": "bird",
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": true
         },
         {
-          "id": "bird",
-          "sets": 2,
-          "reps": 6,
+          "id": "tap",
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": true
+        },
+        {
+          "id": "hinge",
+          "sets": 3,
+          "reps": 15,
+          "rest": 90,
+          "perSide": false
         }
       ]
     },
@@ -493,36 +527,36 @@
       "items": [
         {
           "id": "bridge",
-          "sets": 2,
-          "reps": 9,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
           "id": "hinge",
-          "sets": 2,
-          "reps": 9,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
           "id": "squat",
-          "sets": 2,
-          "reps": 9,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
           "id": "kick",
-          "sets": 2,
-          "reps": 6,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": true
         },
         {
           "id": "wall",
-          "sets": 2,
-          "reps": 9,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         }
@@ -557,31 +591,38 @@
       "items": [
         {
           "id": "squat",
-          "sets": 2,
-          "reps": 8,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
           "id": "bridge",
-          "sets": 2,
-          "reps": 8,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
           "id": "side",
-          "sets": 2,
-          "reps": 5,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": true
         },
         {
           "id": "calf",
-          "sets": 2,
-          "reps": 8,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
+        },
+        {
+          "id": "tap",
+          "sets": 3,
+          "reps": 15,
+          "rest": 90,
+          "perSide": true
         }
       ]
     },
@@ -613,31 +654,38 @@
       "items": [
         {
           "id": "wall",
-          "sets": 2,
-          "reps": 8,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
           "id": "wraise",
-          "sets": 2,
-          "reps": 8,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
-          "id": "tap",
-          "sets": 2,
-          "reps": 5,
+          "id": "bird",
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": true
         },
         {
-          "id": "bird",
-          "sets": 2,
-          "reps": 5,
+          "id": "tap",
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": true
+        },
+        {
+          "id": "hinge",
+          "sets": 3,
+          "reps": 15,
+          "rest": 90,
+          "perSide": false
         }
       ]
     },
@@ -649,36 +697,36 @@
       "items": [
         {
           "id": "bridge",
-          "sets": 2,
-          "reps": 8,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
           "id": "hinge",
-          "sets": 2,
-          "reps": 8,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
           "id": "squat",
-          "sets": 2,
-          "reps": 8,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
           "id": "kick",
-          "sets": 2,
-          "reps": 5,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": true
         },
         {
           "id": "wall",
-          "sets": 2,
-          "reps": 8,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         }
@@ -713,31 +761,38 @@
       "items": [
         {
           "id": "squat",
-          "sets": 2,
-          "reps": 10,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
           "id": "bridge",
-          "sets": 2,
-          "reps": 10,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
           "id": "side",
-          "sets": 2,
-          "reps": 6,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": true
         },
         {
           "id": "calf",
-          "sets": 2,
-          "reps": 10,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
+        },
+        {
+          "id": "tap",
+          "sets": 3,
+          "reps": 15,
+          "rest": 90,
+          "perSide": true
         }
       ]
     },
@@ -769,31 +824,38 @@
       "items": [
         {
           "id": "wall",
-          "sets": 2,
-          "reps": 10,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
           "id": "wraise",
-          "sets": 2,
-          "reps": 10,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
-          "id": "tap",
-          "sets": 2,
-          "reps": 6,
+          "id": "bird",
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": true
         },
         {
-          "id": "bird",
-          "sets": 2,
-          "reps": 6,
+          "id": "tap",
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": true
+        },
+        {
+          "id": "hinge",
+          "sets": 3,
+          "reps": 15,
+          "rest": 90,
+          "perSide": false
         }
       ]
     },
@@ -805,36 +867,36 @@
       "items": [
         {
           "id": "bridge",
-          "sets": 2,
-          "reps": 10,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
           "id": "hinge",
-          "sets": 2,
-          "reps": 10,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
           "id": "squat",
-          "sets": 2,
-          "reps": 10,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
           "id": "kick",
-          "sets": 2,
-          "reps": 6,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": true
         },
         {
           "id": "wall",
-          "sets": 2,
-          "reps": 10,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         }
@@ -870,30 +932,37 @@
         {
           "id": "squat",
           "sets": 3,
-          "reps": 10,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
           "id": "bridge",
-          "sets": 2,
-          "reps": 10,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
           "id": "side",
-          "sets": 2,
-          "reps": 6,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": true
         },
         {
           "id": "calf",
-          "sets": 2,
-          "reps": 10,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
+        },
+        {
+          "id": "tap",
+          "sets": 3,
+          "reps": 15,
+          "rest": 90,
+          "perSide": true
         }
       ]
     },
@@ -926,30 +995,37 @@
         {
           "id": "wall",
           "sets": 3,
-          "reps": 10,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
           "id": "wraise",
-          "sets": 2,
-          "reps": 10,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
-          "id": "tap",
-          "sets": 2,
-          "reps": 6,
+          "id": "bird",
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": true
         },
         {
-          "id": "bird",
-          "sets": 2,
-          "reps": 6,
+          "id": "tap",
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": true
+        },
+        {
+          "id": "hinge",
+          "sets": 3,
+          "reps": 15,
+          "rest": 90,
+          "perSide": false
         }
       ]
     },
@@ -962,35 +1038,35 @@
         {
           "id": "bridge",
           "sets": 3,
-          "reps": 10,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
           "id": "hinge",
-          "sets": 2,
-          "reps": 10,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
           "id": "squat",
-          "sets": 2,
-          "reps": 10,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
           "id": "kick",
-          "sets": 2,
-          "reps": 6,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": true
         },
         {
           "id": "wall",
-          "sets": 2,
-          "reps": 10,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         }
@@ -1026,30 +1102,37 @@
         {
           "id": "squat",
           "sets": 3,
-          "reps": 12,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
           "id": "bridge",
-          "sets": 2,
-          "reps": 12,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
           "id": "side",
-          "sets": 2,
-          "reps": 8,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": true
         },
         {
           "id": "calf",
-          "sets": 2,
-          "reps": 12,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
+        },
+        {
+          "id": "tap",
+          "sets": 3,
+          "reps": 15,
+          "rest": 90,
+          "perSide": true
         }
       ]
     },
@@ -1082,30 +1165,37 @@
         {
           "id": "wall",
           "sets": 3,
-          "reps": 12,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
           "id": "wraise",
-          "sets": 2,
-          "reps": 12,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
-          "id": "tap",
-          "sets": 2,
-          "reps": 8,
+          "id": "bird",
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": true
         },
         {
-          "id": "bird",
-          "sets": 2,
-          "reps": 8,
+          "id": "tap",
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": true
+        },
+        {
+          "id": "hinge",
+          "sets": 3,
+          "reps": 15,
+          "rest": 90,
+          "perSide": false
         }
       ]
     },
@@ -1118,35 +1208,35 @@
         {
           "id": "bridge",
           "sets": 3,
-          "reps": 12,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
           "id": "hinge",
-          "sets": 2,
-          "reps": 12,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
           "id": "squat",
-          "sets": 2,
-          "reps": 12,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
           "id": "kick",
-          "sets": 2,
-          "reps": 8,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": true
         },
         {
           "id": "wall",
-          "sets": 2,
-          "reps": 12,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         }
@@ -1181,31 +1271,38 @@
       "items": [
         {
           "id": "squat",
-          "sets": 2,
-          "reps": 10,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
           "id": "bridge",
-          "sets": 2,
-          "reps": 10,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
           "id": "side",
-          "sets": 2,
-          "reps": 6,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": true
         },
         {
           "id": "calf",
-          "sets": 2,
-          "reps": 10,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
+        },
+        {
+          "id": "tap",
+          "sets": 3,
+          "reps": 15,
+          "rest": 90,
+          "perSide": true
         }
       ]
     },
@@ -1237,31 +1334,38 @@
       "items": [
         {
           "id": "wall",
-          "sets": 2,
-          "reps": 10,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
           "id": "wraise",
-          "sets": 2,
-          "reps": 10,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
-          "id": "tap",
-          "sets": 2,
-          "reps": 6,
+          "id": "bird",
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": true
         },
         {
-          "id": "bird",
-          "sets": 2,
-          "reps": 6,
+          "id": "tap",
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": true
+        },
+        {
+          "id": "hinge",
+          "sets": 3,
+          "reps": 15,
+          "rest": 90,
+          "perSide": false
         }
       ]
     },
@@ -1273,36 +1377,36 @@
       "items": [
         {
           "id": "bridge",
-          "sets": 2,
-          "reps": 10,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
           "id": "hinge",
-          "sets": 2,
-          "reps": 10,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
           "id": "squat",
-          "sets": 2,
-          "reps": 10,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         },
         {
           "id": "kick",
-          "sets": 2,
-          "reps": 6,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": true
         },
         {
           "id": "wall",
-          "sets": 2,
-          "reps": 10,
+          "sets": 3,
+          "reps": 15,
           "rest": 90,
           "perSide": false
         }

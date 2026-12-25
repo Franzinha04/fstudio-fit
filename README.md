@@ -1,4 +1,4 @@
-# FStudio Fit 1.3
+# FStudio Fit 1.4
 
 PWA de uso pessoal. O programa incluído é demonstrativo, sem prescrição personalizada. Não há vídeos inclusos, contas, sincronização ou avaliação física.
 
@@ -39,9 +39,9 @@ Copie [programa.json](programa.json), edite em UTF-8 e use Ajustes → Importar 
 
 Os números são inteiros. São aceitos de 1 a 50 séries, 1 a 999 repetições e 0 a 3600 segundos de descanso.
 
-## Força em casa
+## Treino em casa
 
-Ative em Início durante a demonstração ou em Ajustes. O dia de ativação é o primeiro dia e pode ser ajustado. O programa geral usa o peso corporal. Os dias 1, 3 e 5 são de força. Os dias 2 e 6 são leves e opcionais. Descanse nos dias 4 e 7. O campo light identifica as sessões leves e optionalGear apresenta sugestões futuras sem alterar o treino. Nas semanas 4 e 8, reveja a dificuldade e a qualidade de execução. Não há progressão automática por desempenho.
+Ative em Início durante a demonstração ou em Ajustes. O dia de ativação é o primeiro dia e pode ser ajustado. O programa geral usa o peso corporal. Os dias 1, 3 e 5 são de força. Os dias 2 e 6 são leves e opcionais. Descanse nos dias 4 e 7. O campo light identifica as sessões leves. Nas semanas 4 e 8, reveja a dificuldade e a qualidade de execução. Os treinos principais começam com cinco exercícios de 3 séries de 15. O esforço é informado por série. Se todas forem fáceis e a meta for atingida, o aplicativo oferece mais uma repetição até 20. Uma série difícil permite reduzir uma repetição. Médio mantém a meta. Apenas metas iguais do mesmo exercício em treinos principais futuros mudam após confirmação. Reiniciar o ciclo restaura as metas iniciais.
 
 Em ciclo.json, phase identifica a etapa do treino. Quando perSide é true, complete ambos os lados antes de registrar uma série. Informe a quantidade por lado, sem somar.
 

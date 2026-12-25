@@ -18,7 +18,7 @@ const shift = (d,n) => new Date(Date.parse(d)+n*86400000).toISOString().slice(0,
 const diff = (a,b) => Math.round((Date.parse(a)-Date.parse(b))/86400000)
 const monday = d => shift(d,-((new Date(d).getUTCDay()+6)%7))
 const fmt = (d,options={day:'numeric',month:'long'}) => new Date(d).toLocaleDateString('pt-BR',{...options,timeZone:'UTC'})
-const levels = ['Fácil','Moderada','Difícil']
+const levels = ['Fácil','Médio','Difícil']
 let db,state,page=0,selected=today(),urls=[],busy=false
 const valid = condition => {if(!condition) throw Error('Dados inválidos. Confira o formato no README.')}
 const num = (v,max,min=1) => Number.isInteger(v)&&v>=min&&v<=max
@@ -86,6 +86,36 @@ function home(){
  ${events.map(([k,label])=>state.seen.includes(k)?'':`<p>${n>=k?'🔔 ':''}${label} · ${fmt(shift(state.start,k-1))}</p>`+(n>=k?btn('Marcar como revisada','seen:'+k):'')).join('')}
  ${n>=56?btn('Iniciar novo ciclo','restart'):''}</section>`
 }
+// A alteração só vale para sessões futuras do ciclo, após confirmação.
+async function reviewEffort(log,item){
+ if(log.demo||log.work.light||log.entries.length<item.sets)return
+ const order=log.work.items.flatMap(i=>Array(i.sets).fill(i))
+ if(order[log.entries.length]===item)return
+ const entries=log.entries.slice(-item.sets)
+ const difficult=entries.some(e=>e.level==='Difícil')
+ const easy=entries.every(e=>e.level==='Fácil'&&e.reps>=item.reps)
+ if(!easy&&!difficult)return
+ const reps=item.reps+(easy?1:-1)
+ if(reps<1||easy&&reps>20)return
+ const program=structuredClone(state.program)
+ const day=diff(log.day,state.start)
+ const schedule=Array.from({length:56},(_,n)=>structuredClone(program.week[n%program.week.length]))
+ let changed=false
+ schedule.forEach((work,n)=>{
+  if(!work||work.light||n<=day||session(shift(state.start,n)))return
+  for(const target of work.items){
+   if(target.id!==item.id||target.reps!==item.reps||!!target.perSide!==!!item.perSide)continue
+   target.reps=reps
+   changed=true
+  }
+ })
+ if(!changed)return
+ const reason=easy?'Todas as séries foram fáceis.':'Você marcou Difícil.'
+ const question=exercise(item.id).name+' · '+reason+'\n\n'+(easy?'Aumentar':'Reduzir')+' de '+item.reps+' para '+reps+' repetições'+(item.perSide?' por lado':'')+' nas próximas sessões deste ciclo com a mesma meta?\n\nCancelar mantém a meta atual.'
+ if(!confirm(question))return
+ program.week=schedule
+ await save({...state,program,originalProgram:state.originalProgram||state.program})
+}
 async function record(){
  valid(selected===today())
  const w=plan(selected),next=structuredClone(state)
@@ -94,10 +124,11 @@ async function record(){
   l={day:selected,cycle:state.cycle,program:state.program.name,demo:state.program.demo,work:w,entries:[],snapshots:w.items.map(i=>exercise(i.id))}
   next.logs.push(l)
  }
- const item=w.items.flatMap(i=>Array(i.sets).fill(i))[l.entries.length]
+ const item=l.work.items.flatMap(i=>Array(i.sets).fill(i))[l.entries.length]
  l.entries.push({name:exercise(item.id).name,reps:Number($('form input').value),level:$('select').value})
  l.until=complete(l)?0:Date.now()+item.rest*1000
  await save(next)
+ await reviewEffort(l,item)
 }
 function download(name,data,type='application/json'){
  const a=document.createElement('a')
@@ -137,6 +168,7 @@ async function checkVideo(file){
 async function restore({version,state:s,media}){
  valid(version===1&&dayOK(s.start)&&num(s.cycle,1e9)&&Array.isArray(s.logs)&&Array.isArray(s.seen)&&Array.isArray(s.videos)&&Array.isArray(media)&&media.length===s.videos.length)
  validate(s.program)
+ if(s.originalProgram)validate(s.originalProgram)
  const keys=new Set()
  for(const l of s.logs){
   if(l.snapshots)valid(Array.isArray(l.snapshots)&&l.snapshots.length===l.work.items.length&&l.snapshots.every((x,i)=>x.id===l.work.items[i].id&&[x.name,x.muscles,x.instructions,x.care].every(str)))
@@ -144,7 +176,7 @@ async function restore({version,state:s,media}){
   valid(dayOK(l.day)&&num(l.cycle,s.cycle)&&!keys.has(key)&&str(l.program)&&typeof l.demo==='boolean'&&Number.isFinite(l.until))
   keys.add(key)
   valid(str(l.work.name)&&Array.isArray(l.work.items)&&l.work.items.every(i=>idOK(i.id)&&num(i.sets,50)&&num(i.rest,3600,0)&&num(i.reps,999)))
-  valid(Array.isArray(l.entries)&&l.entries.length>0&&l.entries.length<=total(l.work)&&l.entries.every(e=>str(e.name)&&levels.includes(e.level)&&num(e.reps,999,0)))
+  valid(Array.isArray(l.entries)&&l.entries.length>0&&l.entries.length<=total(l.work)&&l.entries.every(e=>str(e.name)&&(levels.includes(e.level)||e.level==='Moderada')&&num(e.reps,999,0)))
   if(l.cycle===s.cycle)valid(diff(l.day,s.start)>=0&&diff(l.day,s.start)<56&&JSON.stringify(l.work)===JSON.stringify(s.program.week[diff(l.day,s.start)%s.program.week.length]))
  }
  const files=[]
@@ -221,9 +253,9 @@ async function action(code,file){
  case 'builtin':
  case 'program':
  case 'restart':{
-  const program=a==='builtin'?validate(await (await fetch('ciclo.json')).json()):file?validate(JSON.parse(await file.text())):state.program
+  const program=a==='builtin'?validate(await (await fetch('ciclo.json')).json()):file?validate(JSON.parse(await file.text())):(state.originalProgram||state.program)
   if(confirm('Iniciar novo ciclo hoje com '+program.name+'? O histórico será preservado.')){
-   await save({...state,program,start:today(),seen:[],cycle:state.cycle+1})
+   await save({...state,program,originalProgram:null,start:today(),seen:[],cycle:state.cycle+1})
    page=0;selected=today()
   }
   break

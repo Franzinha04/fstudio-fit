@@ -1,4 +1,4 @@
-const version='1.3'
+const version='1.4'
 let month, preview, returnPage, practice, practiceIndex=0, practiceUntil=0
 const weekdays=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom']
 const statuses=['Concluído','Parcial','Programado','Descanso']
@@ -27,7 +27,7 @@ function logCard(l){
  const lines=l.work.items.map(i=>{
   const entries=l.entries.slice(offset,offset+i.sets)
   offset+=i.sets
-  return entries.length?`<p><b>${esc(entries[0].name)}</b> · ${entries.length}/${i.sets}</p>${entries.map((e,j)=>`<small>Série ${j+1} · ${e.reps} rep.${i.perSide?" por lado":""} · ${e.level}</small><br>`).join('')}`:''
+  return entries.length?`<p><b>${esc(entries[0].name)}</b> · ${entries.length}/${i.sets}</p>${entries.map((e,j)=>`<small>Série ${j+1} · ${e.reps} rep.${i.perSide?" por lado":""} · ${e.level==='Moderada'?'Médio':e.level}</small><br>`).join('')}`:''
  }).join('')
  return `<details class="log"><summary><small>${fullDate(l.day)} · ${l.demo?'Demonstração':'Treino'} · ${complete(l)?'Concluído':'Parcial'}</small>
  <h3>${esc(l.work.name)}</h3><p>${esc([...new Set(l.entries.map(e=>e.name))].join(' · '))}</p>
@@ -51,10 +51,11 @@ function historyView(){
  (demo.length?`<details ${real.length?'':'open'}><summary>Demonstrações · ${demo.length}</summary>${groupLogs(demo)}</details>`:'')
 }
 function cycleOffer(){
- return `<section><b>Força em casa · 8 semanas</b><p>3 dias de força, 2 de movimento leve e 2 de descanso por semana. Só com o peso corporal. Programa geral, sem avaliação individual.</p>
- <p>Aqueça por 5 minutos. Termine cada série sentindo que ainda conseguiria fazer 2 ou 3 repetições. Avance apenas com boa execução e recuperação. Se precisar, descanse nos dias leves. Pare se sentir dor ou tontura.</p>
- <details><summary>Equipamentos para mais adiante</summary><p>O colchonete é opcional. Comece sem carga. Quando as séries ficarem fáceis, veja as opções em Como executar. Escolha só uma mudança por vez, sem aumentar simultaneamente séries, carga e repetições.</p><p>Um elástico longo também pode servir para uma futura remada. As animações mostram apenas a versão sem carga.</p></details>
- ${btn('Iniciar ciclo de 8 semanas' ,'builtin','wide primary')}</section>`
+ if(state.program.name==='Treino em casa · 8 semanas')return ''
+ return `<section><b>Treino em casa · 8 semanas</b>
+ <p>3 treinos com 5 exercícios, 2 dias leves opcionais e 2 dias de descanso por semana.</p>
+ <p>Meta de 3 séries de 15. Comece com menos se precisar. Registre o que fez e pare em caso de dor ou tontura.</p>
+ ${btn('Iniciar ciclo de 8 semanas','builtin','wide primary')}</section>`
 }
 function settings(){
  return `<div class="row"><h1>Ajustes</h1><small>FStudio Fit v${version}</small></div>
@@ -72,7 +73,7 @@ function thumb(x){
  return `<svg class="thumb" viewBox="0 0 48 64" aria-hidden="true"><g stroke="#81958a" stroke-linecap="round" fill="none"><circle cx="24" cy="9" r="5" fill="#81958a"/><path stroke-width="6" d="M8 33l6-14h20l6 14M20 34l-5 24m13-24 5 24"/><path stroke-width="15" d="M24 22v13"/><path stroke="#acf4c3" stroke-width="6" d="${Object.hasOwn(marks,x.id)?marks[x.id]:'M18 26h12m-6-6v12'}"/></g></svg>`
 }
 function info(x,show=true){
- return `<p><em>${esc(x.muscles)}</em></p><p>${esc(x.instructions)}</p><p><b>Cuidados</b> · ${esc(x.care)}</p>${x.optionalGear?'<p><b>Para mais adiante</b> · '+esc(x.optionalGear)+'</p>':''}${show?mediaSlot(x):''}`
+ return `<p><em>${esc(x.muscles)}</em></p><p>${esc(x.instructions)}</p><p><b>Cuidados</b> · ${esc(x.care)}</p>${show?mediaSlot(x):''}`
 }
 function mediaSlot(x){
  return `<div data-media="${x.id}"></div>`
@@ -100,11 +101,11 @@ function training(){
   const index=(practice?practiceIndex:l?.entries.length||0)-offset
   offset+=i.sets
   const current=(active||practice)&&index>=0&&index<i.sets
-  return `<section ${current?'id="current"':''}>${current&&w.light?'<p><em>Dia leve · Faça sem esforço ou descanse.</em></p>':''}<h3>${esc(x?.name||i.oldName||i.id)}</h3><p>${i.sets} séries × ${i.reps} repetições${i.perSide?" por lado":""} · ${i.rest}s de descanso</p>
+  return `<section ${current?'id="current"':''}>${current?(w.light?'<p><em>Dia leve · Faça sem esforço ou descanse.</em></p>':'<p>Faça só as repetições que conseguir com boa execução.</p>'):''}<h3>${esc(x?.name||i.oldName||i.id)}</h3><p>${i.sets} séries × ${i.reps} repetições${i.perSide?" por lado":""} · ${i.rest}s de descanso</p>
   ${current?`<div class="timer row"><div><small data-counter="Série ${index+1} de ${i.sets}">Série ${index+1} de ${i.sets}</small><em id="timer" role="timer"></em></div><button id="clock" type="button" data-action="clock">Iniciar série</button></div>`:''}
   ${current&&x?mediaSlot(x):''}
   ${x?`<details><summary>Como executar</summary>${info(x,!current)}</details>`:'<p>Instruções indisponíveis no registro antigo.</p>'}
-  ${!current?(active||practice)&&index>=i.sets?'<em>✓ Concluído</em>':'':`<form>${practice?'':`<div class="fields"><label>Repetições${i.perSide?" por lado":""}<input required type="number" inputmode="numeric" min="0" max="999" value="${i.reps}"></label><label>Dificuldade<select>${levels.map(v=>'<option>'+v+'</option>').join('')}</select></label></div>`}<button class="primary wide">Concluir série</button></form>`}
+  ${!current?(active||practice)&&index>=i.sets?'<em>✓ Concluído</em>':'':`<form>${practice?'':`<div class="fields"><label>Repetições${i.perSide?" por lado":""}<input required type="number" inputmode="numeric" min="0" max="999" value="${i.reps}"></label><label>Esforço<select required><option value="">Avalie</option>${levels.map(v=>'<option>'+v+'</option>').join('')}</select></label></div>`}<button class="primary wide">Concluir série</button></form>`}
   ${practice?'':btn('Demonstrar exercício','single:'+j,'flat')}</section>`
  }).join('')
 }
