@@ -11,7 +11,7 @@ const icons = {
 const icon = key => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${icons[key]}"/></svg>`
 const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const btn = (title,act,cls='wide') => `<button class="${cls}" data-action="${act}">${title}</button>`
-const upload = (title,act) => `<label class="upload">${title}<input hidden type="file" accept="${act.startsWith('video')?'video/mp4,.mp4':'.json'}" data-file="${act}"></label>`
+const upload = (title,act) => `<label class="upload">${title}<input hidden type="file" accept="${'.json'}" data-file="${act}"></label>`
 const dateKey = d => new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)
 const today = () => dateKey(new Date())
 const shift = (d,n) => new Date(Date.parse(d)+n*86400000).toISOString().slice(0,10)
@@ -19,7 +19,7 @@ const diff = (a,b) => Math.round((Date.parse(a)-Date.parse(b))/86400000)
 const monday = d => shift(d,-((new Date(d).getUTCDay()+6)%7))
 const fmt = (d,options={day:'numeric',month:'long'}) => new Date(d).toLocaleDateString('pt-BR',{...options,timeZone:'UTC'})
 const levels = ['Fácil','Moderada','Difícil']
-let db,state,page=0,selected=today(),period=1,cursor=today(),urls=[],busy=false
+let db,state,page=0,selected=today(),urls=[],busy=false
 const valid = condition => {if(!condition) throw Error('Dados inválidos. Confira o formato no README.')}
 const num = (v,max,min=1) => Number.isInteger(v)&&v>=min&&v<=max
 const str = v => typeof v==='string' && v.trim().length>0
@@ -71,75 +71,31 @@ function home(){
  const days=Array.from({length:7},(_,i)=>shift(start,i))
  const done=days.filter(d=>complete(session(d))).length,target=days.filter(plan).length
  const count=Math.min(56,Math.max(0,n))
- return `<div class="row"><h1>${selected===today()?'Hoje':fmt(selected)}</h1>${btn(icon('calendar')+' '+fmt(today()),'today','flat')}</div>
- <div class="week">${days.map((d,i)=>btn(`<small>${['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'][i]}</small>${+d.slice(-2)}<i class="${plan(d)?'due':''}"></i>`,'day:'+d,d===selected?'selected':'')).join('')}</div>
- <section class="hero">${wave}<div class="tag">${selected===today()?'Treino de hoje':'Programação'}${state.program.demo?' · Demo':''}</div>
+ return ` <div class="row"><h1>${btn(selected===today()?'Hoje':fmt(selected),'toggle','flat title')}</h1>${btn(icon('calendar')+' '+fullDate(selected),'toggle','flat')}</div>
+ ${month?monthView():`<div class="week">${days.map((d,i)=>dayButton(d,'<small>'+weekdays[i]+'</small>')).join('')}</div>`}
+  <section class="hero">${wave}<div class="tag">${selected===today()?'Treino de hoje':'Programação'}${state.program.demo?' · Demo':''}</div>
  <h1>${w?esc(w.name):diff(selected,state.start)<0?'Fora do ciclo':diff(selected,state.start)>=56?'Ciclo encerrado':'Descanso'}</h1>
  <p>${w?w.items.length+' exercícios · '+total(w)+' séries':esc(state.program.name)}</p>
- ${btn(w?(complete(l)?'✓ Treino concluído':selected===today()?icon('play')+(l?' Continuar treino':' Iniciar treino'):'Ver treino '+icon('arrow')):'Ver treinos '+icon('arrow'),w?'open':'nav:1','primary wide')}</section>
+ ${btn(w?(complete(l)?'✓ Consultar treino':selected===today()?icon('play')+(l?' Continuar treino':' Iniciar treino'):'Ver treino '+icon('arrow')):'Ver treinos '+icon('arrow'),w?'open':'nav:1','primary wide')}</section>
+ ${records(selected).filter(r=>r!==l||selected!==today()).map(logCard).join('')}
  <div class="row"><h2>Progresso semanal</h2>${btn('Histórico '+icon('arrow'),'nav:2','flat')}</div>
  <section class="row" style="justify-content:start;gap:18px"><div class="ring" style="--fill:${100*done/(target||1)}%">${done}/${target}</div><div><b>Treinos concluídos</b><p>${fmt(start,{day:'numeric',month:'short'})} – ${fmt(days[6],{day:'numeric',month:'short'})}</p></div></section>
  <section><div class="row"><b>Ciclo de treino</b><em>Dia ${count} de 56</em></div><div class="track"><div style="width:${100*count/56}%"></div></div>
  ${events.map(([k,label])=>state.seen.includes(k)?'':`<p>${n>=k?'🔔 ':''}${label} · ${fmt(shift(state.start,k-1))}</p>`+(n>=k?btn('Marcar como revisada','seen:'+k):'')).join('')}
  ${n>=56?btn('Iniciar novo ciclo','restart'):''}</section>`
 }
-function info(x){
- return `<p><em>${esc(x.muscles)}</em></p><p>${esc(x.instructions)}</p><p><b>Cuidados</b> · ${esc(x.care)}</p>${state.videos.includes(x.id)?`<video controls loop playsinline muted preload="metadata" data-id="${x.id}"></video>`:''}`
-}
-function library(){
- return `<h1>Treinos</h1><h2>${esc(state.program.name)}</h2>${state.program.week.map((w,i)=>w?btn(`<span><small>Dias ${i+1}, ${i+8}… do ciclo</small><br>${esc(w.name)}</span>${icon('arrow')}`,'preview:'+i,'tile'):'').join('')}
- <h2>Biblioteca de exercícios</h2>${state.program.exercises.map(x=>`<details><summary>${esc(x.name)}</summary>${info(x)}${upload('Importar MP4 offline','video:'+x.id)}${state.videos.includes(x.id)?btn('Remover vídeo','remove:'+x.id):''}</details>`).join('')}`
-}
-let preview
-function training(){
- const active=preview===undefined&&selected===today()
- const w=preview??plan(selected)
- if(!w)return home()
- const l=active?session(selected):null
- let offset=0
- return btn('‹ Voltar','nav:'+(preview?1:0),'flat')+`<h1>${esc(w.name)}</h1>`+
- (active?`<section class="row timer"><b>${l?.entries.length||0}/${total(w)} séries</b><em id="timer"></em></section>`:'')+
- (complete(l)?btn('✓ Concluído · Ver histórico','nav:2','primary wide'):'')+
- w.items.map(i=>{
-  const x=exercise(i.id),index=(l?.entries.length||0)-offset
-  offset+=i.sets
-  return `<section><h3>${esc(x.name)}</h3><p>${i.sets} séries × ${i.reps} repetições · ${i.rest}s de descanso</p>
-  <details ${active&&index>=0&&index<i.sets?'open':''}><summary>Execução</summary>${info(x)}</details>
-  ${!active||index<0?'':index>=i.sets?'<em>✓ Concluído</em>':`<form><h3>Série ${index+1} de ${i.sets}</h3><label>Repetições realizadas<input required type="number" inputmode="numeric" min="0" max="999" value="${i.reps}"></label><label>Dificuldade<select>${levels.map(v=>'<option>'+v+'</option>').join('')}</select></label><button class="primary wide">Concluir série</button></form>`}</section>`
- }).join('')
-}
-function tick(){
- const t=$('#timer'),s=Math.ceil(((session(today())?.until||0)-Date.now())/1000)
- if(t)t.textContent=s>0?'Descanso '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):''
-}
 async function record(){
  valid(selected===today())
  const w=plan(selected),next=structuredClone(state)
  let l=next.logs.find(l=>l.day===selected&&l.cycle===state.cycle)
  if(!l){
-  l={day:selected,cycle:state.cycle,program:state.program.name,demo:state.program.demo,work:w,entries:[]}
+  l={day:selected,cycle:state.cycle,program:state.program.name,demo:state.program.demo,work:w,entries:[],snapshots:w.items.map(i=>exercise(i.id))}
   next.logs.push(l)
  }
  const item=w.items.flatMap(i=>Array(i.sets).fill(i))[l.entries.length]
  l.entries.push({name:exercise(item.id).name,reps:Number($('form input').value),level:$('select').value})
  l.until=complete(l)?0:Date.now()+item.rest*1000
  await save(next)
-}
-function historyView(){
- const start=period===1?monday(cursor):period===2?cursor.slice(0,8)+'01':cursor
- const end=period===2?shift(shift(start,32).slice(0,8)+'01',-1):shift(start,period*6)
- const logs=state.logs.filter(l=>l.day>=start&&l.day<=end).reverse()
- return `<h1>Histórico</h1><section><div class="row">${['Dia','Semana','Mês'].map((s,i)=>btn(s,'period:'+i,i===period?'selected':'')).join('')}</div>
- <div class="row">${btn('‹','move:'+shift(start,-1),'flat')}${fmt(start)}${period?' – '+fmt(end):''}${btn('›','move:'+shift(end,1),'flat')}</div>
- <input aria-label="Data" type="date" value="${cursor}"><p>${logs.filter(complete).length} treinos concluídos · ${logs.reduce((a,l)=>a+l.entries.length,0)} séries</p></section>`+
- (logs.map(l=>`<details><summary>${fmt(l.day)} · ${esc(l.work.name)} ${complete(l)?'✓':'(parcial)'}</summary><p>${esc(l.program)} ${l.demo?'· Demonstração':''}</p>${l.entries.map(e=>`<p>${esc(e.name)} · ${e.reps} rep. · ${e.level}</p>`).join('')}</details>`).join('')||'<p>Sem registros neste período.</p>')+btn('Exportar todo o histórico','export')
-}
-function settings(){
- return `<h1>Ajustes</h1><section><b>${esc(state.program.name)}</b><p>Ciclo iniciado em ${fmt(state.start,{dateStyle:'long'})}</p>
- ${upload('Importar programa JSON','program')}${btn('Reiniciar ciclo','restart')}${btn('Exportar avaliações para calendário','calendar')}</section>
- <section><b>Dados locais</b><p>O backup inclui o programa, o histórico e os vídeos. Guarde o arquivo em local seguro.</p>
- ${btn('Exportar histórico JSON','export')}${btn('Criar backup completo','backup')}${upload('Restaurar backup','restore')}</section>
- <h2>Vídeos offline · ${state.videos.length}</h2>${btn('Adicionar na biblioteca','nav:1')}${state.videos.map(id=>btn('Remover · '+esc(exercise(id)?.name||id),'remove:'+id)).join('')}`
 }
 function download(name,data,type='application/json'){
  const a=document.createElement('a')
@@ -181,6 +137,7 @@ async function restore({version,state:s,media}){
  validate(s.program)
  const keys=new Set()
  for(const l of s.logs){
+  if(l.snapshots)valid(Array.isArray(l.snapshots)&&l.snapshots.length===l.work.items.length&&l.snapshots.every((x,i)=>x.id===l.work.items[i].id&&[x.name,x.muscles,x.instructions,x.care].every(str)))
   const key=l.day+':'+l.cycle
   valid(dayOK(l.day)&&num(l.cycle,s.cycle)&&!keys.has(key)&&str(l.program)&&typeof l.demo==='boolean'&&Number.isFinite(l.until))
   keys.add(key)
@@ -198,15 +155,65 @@ async function restore({version,state:s,media}){
 async function action(code,file){
  const [a,v]=code.split(':')
  switch(a){
- case 'nav':page=+v;selected=cursor=today();break
- case 'day':selected=v;break
- case 'today':selected=today();break
- case 'open':preview=undefined;page=4;break
- case 'preview':preview=state.program.week[+v];page=4;break
- case 'period':period=+v;break
- case 'move':cursor=v;break
+ case 'nav':page=+v;selected=today();month=practice=preview=null;break
+ case 'toggle':month=month?null:selected.slice(0,8)+'01';break
+ case 'month':month=v.slice(0,8)+'01';break
+ case 'day':selected=v;month=null;break
+ case 'today':selected=today();month=null;break
+ case 'back':page=returnPage;practice=preview=null;break
+ case 'open':
+ case 'preview':
+ case 'log':{
+  returnPage=page
+  preview=practice=null
+  if(a==='log'){
+   const l=state.logs[+v]
+   selected=l.day
+   let offset=0
+   preview={...l.work,items:l.work.items.map((i,j)=>{
+    const oldName=l.entries[offset]?.name
+    offset+=i.sets
+    return {...i,snapshot:l.snapshots?.[j],oldName}
+   })}
+  }else if(v){
+   selected=v
+   if(v!==today())preview=plan(v)
+  }
+  page=4
+  break
+ }
+ case 'single':
+ case 'practice':{
+  const w=preview||plan(selected)
+  practice=v?{...w,items:[w.items[+v]]}:w
+  practiceIndex=practiceUntil=0
+  break
+ }
+ case 'stop':practice=null;break
+ case 'start':{
+  const input=$('#start'),start=input.value
+  if(!input.reportValidity()||start===state.start)return
+  valid(dayOK(start))
+  const current=state.logs.filter(l=>l.cycle===state.cycle)
+  const changed=current.some(l=>{
+   const n=diff(l.day,start)
+   return n<0||n>=56||JSON.stringify(l.work)!==JSON.stringify(state.program.week[n%7])
+  })
+  if(changed&&!confirm('A nova agenda difere dos registros existentes. Iniciar outro ciclo mantendo o anterior no histórico?'))return
+  await save({...state,start,seen:[],cycle:state.cycle+Number(changed)})
+  selected=start
+  page=0
+  break
+ }
  case 'seen':await save({...state,seen:[...state.seen,+v]});break
- case 'record':await record();break
+ case 'record':
+  enableSound()
+  if(practice){
+   const item=practice.items.flatMap(i=>Array(i.sets).fill(i))[practiceIndex++]
+   practiceUntil=Date.now()+item.rest*1000
+   if(practiceIndex===total(practice))practice=null
+  }else await record()
+  break
  case 'program':
  case 'restart':{
   const program=file?validate(JSON.parse(await file.text())):state.program
@@ -216,19 +223,13 @@ async function action(code,file){
   }
   break
  }
- case 'video':
-  await save({...state,videos:[...new Set([...state.videos,v])]},[[v,await checkVideo(file)]])
-  break
- case 'remove':
-  if(confirm('Excluir este vídeo local?'))await save({...state,videos:state.videos.filter(id=>id!==v)},[[v,null]])
-  break
- case 'export':return download('historico.json',state.logs)
+ case 'export':return download('evolucao.json',state.logs.filter(l=>!l.demo))
  case 'backup':return backup()
- case 'restore':await restore(JSON.parse(await file.text()));selected=cursor=today();break
+ case 'restore':await restore(JSON.parse(await file.text()));selected=today();break
  case 'calendar':return calendar()
  }
  await render()
- if(['nav','open','preview','program','restart'].includes(a))scrollTo(0,0)
+ if(['nav','open','preview','log','single','practice','start','program','restart'].includes(a))scrollTo(0,0)
  if(a==='record')($('form')?.closest('section')||main).scrollIntoView({block:'center'})
 }
 async function render(){
@@ -238,10 +239,7 @@ async function render(){
  main.innerHTML=[home,library,historyView,settings,training][page]()+
  (state.program.demo?'<p style="margin-top:16px">Demonstração · Sem prescrição personalizada.</p>':'')
  tick()
- for(const video of document.querySelectorAll('video')){
-  video.src=URL.createObjectURL(await read('mp4:'+video.dataset.id))
-  urls.push(video.src)
- }
+ await loadMedia()
 }
 async function run(code,file){
  if(busy||!state)return
@@ -258,7 +256,7 @@ document.onsubmit=e=>{e.preventDefault();run('record')}
 document.onchange=e=>{
  const el=e.target
  if(el.files?.length){run(el.dataset.file,el.files[0]);el.value=''}
- if(el.type==='date'&&el.value)run('move:'+el.value)
+
 }
 async function init(){
  db=await new Promise((resolve,reject)=>{
@@ -270,6 +268,7 @@ async function init(){
  state=await read('state')
  if(!state)await save({program:validate(await (await fetch('programa.json')).json()),cycle:1,start:today(),seen:[],logs:[],videos:[]})
  await render()
+ syncMedia().catch(console.warn)
  let lastDate=today()
  setInterval(()=>{
   if(lastDate!==today()&&!busy){
@@ -281,4 +280,4 @@ async function init(){
 }
 init().catch(e=>main.textContent='Erro ao carregar. '+e.message)
 $('#status').textContent='Local'
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>$('#status').textContent='Offline disponível').catch(()=>$('#status').textContent='Offline indisponível')
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(()=>navigator.serviceWorker.ready).then(()=>$('#status').textContent='Offline disponível').catch(()=>$('#status').textContent='Offline indisponível')

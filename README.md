@@ -1,4 +1,4 @@
-# FStudio Fit
+# FStudio Fit 1.1
 
 PWA de uso pessoal. O programa incluído é demonstrativo, sem prescrição personalizada. Não há vídeos inclusos, contas, sincronização ou avaliação física.
 
@@ -12,9 +12,17 @@ No celular use HTTPS. Após validação, os arquivos podem ser publicados na rai
 
 O primeiro acesso inicia o dia 1. O painel mostra a semana de segunda a domingo. Selecione hoje para registrar séries. Cada confirmação salva repetições e dificuldade. A última série conclui o treino. Nos dias 28 e 56 aparecem lembretes internos. Abra o arquivo .ics de Ajustes em um calendário compatível para adicionar os dois eventos de dia inteiro. Reinicie o ciclo manualmente após a revisão.
 
-Em Treinos, expanda um exercício para importar MP4 compatível com o navegador (preferencialmente H.264). O vídeo fica ligado ao ID, inclusive após mudança de programa. Ajustes permite remover vídeos antigos.
+Toque na data para abrir o mês. Em Ajustes, defina o início real do ciclo. Se a mudança tornar registros anteriores incompatíveis com a agenda, o aplicativo pede confirmação para abrir outro ciclo sem apagar o histórico. A prática livre não grava séries. A exportação de evolução contém apenas treinos definitivos. As demonstrações ficam separadas no histórico e são incluídas no backup. A versão 1.0 não guardava instruções antigas, portanto a consulta desses registros usa o exercício de mesmo ID quando disponível.
 
-Os dados ficam no IndexedDB do navegador ou app instalado. Use uma instância por vez. Limpar dados, trocar de origem ou perder o dispositivo pode apagar o acesso. Exporte backups regularmente. O JSON de histórico contém as sessões parciais e completas com suas séries. Apenas o backup completo permite restaurar e substitui os dados atuais após confirmação. Ele inclui os MP4 em base64, exige memória proporcional ao tamanho dos arquivos e não é criptografado. Mantenha arquivos pessoais fora do repositório.
+O aviso de descanso usa o áudio e a vibração disponíveis no navegador. Mantenha o app aberto em primeiro plano. O sistema pode suspender a contagem em segundo plano e o Safari no iPhone não oferece a API de vibração.
+
+## Vídeos e atualização
+
+O pacote inclui miniaturas vetoriais originais e nenhum MP4. Para oferecer um vídeo com autorização de distribuição, publique o arquivo em `videos/ID.mp4` (MP4 H.264 recomendado) e inclua o ID no array de `videos.json`. Por exemplo, para `videos/squat.mp4`, use `["squat"]`. Não publique gravações pessoais. O catálogo é baixado automaticamente e armazenado em cache conforme o espaço disponível. Arquivos do catálogo podem ser baixados novamente e ficam fora do backup. Vídeos locais antigos têm prioridade e continuam no IndexedDB e no backup.
+
+Para atualizar a versão 1.0, substitua os arquivos na mesma origem e caminho, abra online e reabra o aplicativo após a atualização do Service Worker. Confira a versão em Ajustes. Não limpe o armazenamento.
+
+Os dados ficam no IndexedDB do navegador ou app instalado. Use uma instância por vez. Limpar dados, trocar de origem ou perder o dispositivo pode apagar o acesso. Exporte backups regularmente. O JSON de evolução contém as sessões parciais e completas com suas séries. Apenas o backup completo permite restaurar e substitui os dados atuais após confirmação. Ele inclui os MP4 em base64, exige memória proporcional ao tamanho dos arquivos e não é criptografado. Mantenha arquivos pessoais fora do repositório.
 
 ## Programa JSON
 
