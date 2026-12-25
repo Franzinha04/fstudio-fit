@@ -46,7 +46,20 @@ function read(key){
   r.onerror=()=>reject(r.error)
  })
 }
+// Conserve as metas originais de cada sessão que já tem registros.
+function minimumTargets(data){
+ const week=data.program.week
+ if(!week.some(w=>w?.items.some(i=>i.sets<3||i.reps<15)))return data
+ const logged=new Set(data.logs.filter(l=>l.cycle===data.cycle).map(l=>diff(l.day,data.start)))
+ const days=Array.from({length:56},(_,n)=>{
+  const w=week[n%week.length]
+  if(!w||logged.has(n))return w
+  return {...w,items:w.items.map(i=>({...i,sets:Math.max(3,i.sets),reps:Math.max(15,i.reps)}))}
+ })
+ return {...data,program:{...data.program,week:days}}
+}
 function save(next,media=[],clear=false){
+ next=minimumTargets(next)
  return new Promise((resolve,reject)=>{
   const tx=db.transaction('local','readwrite'),store=tx.objectStore('local')
   tx.oncomplete=()=>{state=next;resolve()}
@@ -88,21 +101,18 @@ function home(){
 }
 // A alteração só vale para sessões futuras do ciclo, após confirmação.
 async function reviewEffort(log,item){
- if(log.demo||log.work.light||log.entries.length<item.sets)return
+ if(log.demo||log.entries.length<item.sets)return
  const order=log.work.items.flatMap(i=>Array(i.sets).fill(i))
  if(order[log.entries.length]===item)return
  const entries=log.entries.slice(-item.sets)
- const difficult=entries.some(e=>e.level==='Difícil')
- const easy=entries.every(e=>e.level==='Fácil'&&e.reps>=item.reps)
- if(!easy&&!difficult)return
- const reps=item.reps+(easy?1:-1)
- if(reps<1||easy&&reps>20)return
+ if(item.reps>=20||!entries.every(e=>e.level==='Fácil'&&e.reps>=item.reps))return
+ const reps=item.reps+1
  const program=structuredClone(state.program)
  const day=diff(log.day,state.start)
  const schedule=Array.from({length:56},(_,n)=>structuredClone(program.week[n%program.week.length]))
  let changed=false
  schedule.forEach((work,n)=>{
-  if(!work||work.light||n<=day||session(shift(state.start,n)))return
+  if(!work||Boolean(work.light)!==Boolean(log.work.light)||n<=day||session(shift(state.start,n)))return
   for(const target of work.items){
    if(target.id!==item.id||target.reps!==item.reps||!!target.perSide!==!!item.perSide)continue
    target.reps=reps
@@ -110,8 +120,7 @@ async function reviewEffort(log,item){
   }
  })
  if(!changed)return
- const reason=easy?'Todas as séries foram fáceis.':'Você marcou Difícil.'
- const question=exercise(item.id).name+' · '+reason+'\n\n'+(easy?'Aumentar':'Reduzir')+' de '+item.reps+' para '+reps+' repetições'+(item.perSide?' por lado':'')+' nas próximas sessões deste ciclo com a mesma meta?\n\nCancelar mantém a meta atual.'
+ const question=exercise(item.id).name+' · Todas as séries foram fáceis.\n\nAumentar de '+item.reps+' para '+reps+' repetições'+(item.perSide?' por lado':'')+' nas próximas sessões deste ciclo com a mesma meta?\n\nCancelar mantém a meta atual.'
  if(!confirm(question))return
  program.week=schedule
  await save({...state,program,originalProgram:state.originalProgram||state.program})
@@ -308,6 +317,7 @@ async function init(){
   r.onerror=()=>reject(r.error)
  })
  state=await read('state')
+ if(state)state=minimumTargets(state)
  if(!state)await save({program:validate(await (await fetch('programa.json')).json()),cycle:1,start:today(),seen:[],logs:[],videos:[]})
  await render()
  syncMedia().catch(console.warn)

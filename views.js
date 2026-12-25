@@ -1,4 +1,4 @@
-const version='1.4'
+const version='1.5'
 let month, preview, returnPage, practice, practiceIndex=0, practiceUntil=0
 const weekdays=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom']
 const statuses=['Concluído','Parcial','Programado','Descanso']
@@ -51,9 +51,9 @@ function historyView(){
  (demo.length?`<details ${real.length?'':'open'}><summary>Demonstrações · ${demo.length}</summary>${groupLogs(demo)}</details>`:'')
 }
 function cycleOffer(){
- if(state.program.name==='Treino em casa · 8 semanas')return ''
- return `<section><b>Treino em casa · 8 semanas</b>
- <p>3 treinos com 5 exercícios, 2 dias leves opcionais e 2 dias de descanso por semana.</p>
+ if(state.program.name==='Treino dividido · 3 × 15')return ''
+ return `<section><b>Treino dividido · 8 semanas</b>
+ <p>2 treinos de inferiores, 2 de superiores com abdômen, 1 dia opcional e 2 dias de descanso por semana.</p>
  <p>Meta de 3 séries de 15. Comece com menos se precisar. Registre o que fez e pare em caso de dor ou tontura.</p>
  ${btn('Iniciar ciclo de 8 semanas','builtin','wide primary')}</section>`
 }
@@ -101,11 +101,11 @@ function training(){
   const index=(practice?practiceIndex:l?.entries.length||0)-offset
   offset+=i.sets
   const current=(active||practice)&&index>=0&&index<i.sets
-  return `<section ${current?'id="current"':''}>${current?(w.light?'<p><em>Dia leve · Faça sem esforço ou descanse.</em></p>':'<p>Faça só as repetições que conseguir com boa execução.</p>'):''}<h3>${esc(x?.name||i.oldName||i.id)}</h3><p>${i.sets} séries × ${i.reps} repetições${i.perSide?" por lado":""} · ${i.rest}s de descanso</p>
+  return `<section ${current?'id="current"':''}>${current?(w.light?'<p><em>Opcional · Descanse se precisar.</em></p>':'<p>Faça só as repetições que conseguir com boa execução.</p>'):''}<h3>${esc(x?.name||i.oldName||i.id)}</h3><p>${i.sets} séries × ${i.reps} repetições${i.perSide?" por lado":""} · ${i.rest}s de descanso</p>
   ${current?`<div class="timer row"><div><small data-counter="Série ${index+1} de ${i.sets}">Série ${index+1} de ${i.sets}</small><em id="timer" role="timer"></em></div><button id="clock" type="button" data-action="clock">Iniciar série</button></div>`:''}
   ${current&&x?mediaSlot(x):''}
   ${x?`<details><summary>Como executar</summary>${info(x,!current)}</details>`:'<p>Instruções indisponíveis no registro antigo.</p>'}
-  ${!current?(active||practice)&&index>=i.sets?'<em>✓ Concluído</em>':'':`<form>${practice?'':`<div class="fields"><label>Repetições${i.perSide?" por lado":""}<input required type="number" inputmode="numeric" min="0" max="999" value="${i.reps}"></label><label>Esforço<select required><option value="">Avalie</option>${levels.map(v=>'<option>'+v+'</option>').join('')}</select></label></div>`}<button class="primary wide">Concluir série</button></form>`}
+  ${!current?(active||practice)&&index>=i.sets?'<em>✓ Concluído</em>':'':`<form>${practice?'':`<div class="fields"><label>Feitas${i.perSide?" por lado":""}<input required type="number" inputmode="numeric" min="0" max="999" value="${i.reps}"></label><label>Esforço<select required><option value="">Avalie</option>${levels.map(v=>'<option>'+v+'</option>').join('')}</select></label></div>`}<button class="primary wide">Concluir série</button></form>`}
   ${practice?'':btn('Demonstrar exercício','single:'+j,'flat')}</section>`
  }).join('')
 }

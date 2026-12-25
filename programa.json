@@ -44,20 +44,20 @@
       "items": [
         {
           "id": "squat",
-          "sets": 2,
-          "reps": 10,
+          "sets": 3,
+          "reps": 15,
           "rest": 45
         },
         {
           "id": "bridge",
-          "sets": 2,
-          "reps": 10,
+          "sets": 3,
+          "reps": 15,
           "rest": 45
         },
         {
           "id": "side",
-          "sets": 2,
-          "reps": 10,
+          "sets": 3,
+          "reps": 15,
           "rest": 45
         }
       ]
@@ -68,20 +68,20 @@
       "items": [
         {
           "id": "wall",
-          "sets": 2,
-          "reps": 10,
+          "sets": 3,
+          "reps": 15,
           "rest": 45
         },
         {
           "id": "squat",
-          "sets": 2,
-          "reps": 10,
+          "sets": 3,
+          "reps": 15,
           "rest": 45
         },
         {
           "id": "bird",
-          "sets": 2,
-          "reps": 10,
+          "sets": 3,
+          "reps": 15,
           "rest": 45
         }
       ]
@@ -92,20 +92,20 @@
       "items": [
         {
           "id": "squat",
-          "sets": 2,
-          "reps": 10,
+          "sets": 3,
+          "reps": 15,
           "rest": 45
         },
         {
           "id": "bridge",
-          "sets": 2,
-          "reps": 10,
+          "sets": 3,
+          "reps": 15,
           "rest": 45
         },
         {
           "id": "side",
-          "sets": 2,
-          "reps": 10,
+          "sets": 3,
+          "reps": 15,
           "rest": 45
         }
       ]
