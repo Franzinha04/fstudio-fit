@@ -18,7 +18,7 @@ O aviso de descanso usa o áudio e a vibração disponíveis no navegador. Mante
 
 ## Vídeos e atualização
 
-O pacote inclui miniaturas vetoriais originais e nenhum MP4. Para oferecer um vídeo com autorização de distribuição, publique o arquivo em `videos/ID.mp4` (MP4 H.264 recomendado) e inclua o ID no array de `videos.json`. Por exemplo, para `videos/squat.mp4`, use `["squat"]`. Não publique gravações pessoais. O catálogo é baixado automaticamente e armazenado em cache conforme o espaço disponível. Arquivos do catálogo podem ser baixados novamente e ficam fora do backup. Vídeos locais antigos têm prioridade e continuam no IndexedDB e no backup.
+O pacote inclui miniaturas vetoriais e cinco animações 3D originais sem áudio, em arquivos fit-ID.mp4 na raiz. Para outros IDs, siga as instruções abaixo. Para oferecer um vídeo com autorização de distribuição, publique o arquivo em `videos/ID.mp4` (MP4 H.264 recomendado) e inclua o ID no array de `videos.json`. Mantenha as entradas existentes. Não publique gravações pessoais. O catálogo é baixado automaticamente e armazenado em cache conforme o espaço disponível. Arquivos do catálogo podem ser baixados novamente e ficam fora do backup. Vídeos locais antigos têm prioridade e continuam no IndexedDB e no backup.
 
 Para atualizar a versão 1.0, substitua os arquivos na mesma origem e caminho, abra online e reabra o aplicativo após a atualização do Service Worker. Confira a versão em Ajustes. Não limpe o armazenamento.
 

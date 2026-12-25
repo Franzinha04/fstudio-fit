@@ -1,5 +1,5 @@
 const prefix = 'fstudio-fit-' + self.registration.scope + ':'
-const version = prefix + '1.1'
+const version = prefix + '1.1-anim1'
 self.oninstall = e => e.waitUntil(caches.open(version).then(c =>
   c.addAll(['views.js','media.js','videos.json','./','index.html','style.css','app.js','programa.json','manifest.webmanifest','192.png','512.png'].map(path=>new Request(path,{cache:'reload'}))).then(()=>self.skipWaiting())
 ))

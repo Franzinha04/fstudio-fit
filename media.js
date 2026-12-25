@@ -1,6 +1,7 @@
 // Arquivos publicados são recuperáveis. Os vídeos pessoais da v1.0 ficam no IndexedDB.
 const catalog=new Map()
-const mediaKey=id=>'videos/'+id+'.mp4'
+const illustrations=new Set(['squat','bridge','side','wall','bird'])
+const mediaKey=id=>illustrations.has(id)?'fit-'+id+'.mp4':'videos/'+id+'.mp4'
 async function loadMedia(){
  const ids=new Set([...document.querySelectorAll('[data-media]')].map(el=>el.dataset.media))
  for(const id of ids){
@@ -13,6 +14,11 @@ async function loadMedia(){
    if(!blob){slot.innerHTML='<p>'+label+'</p>';continue}
    const v=document.createElement('video')
    v.controls=v.loop=v.playsInline=v.muted=true
+   if(!local&&illustrations.has(id)){
+    v.autoplay=true
+    v.defaultMuted=true
+    v.setAttribute('aria-label','Demonstração animada do exercício')
+   }
    v.preload='metadata'
    v.src=URL.createObjectURL(blob)
    urls.push(v.src)
@@ -31,7 +37,7 @@ async function syncMedia(){
    const response=cached||await fetch(url)
    if(!response.ok)continue
    const file=await checkVideo(await response.blob())
-   if(!cached)await cache.put(url,new Response(file))
+   if(!cached)await cache.put(url,new Response(file)).catch(console.warn)
    catalog.set(id,file)
    await loadMedia()
   }catch{console.warn('Vídeo indisponível',id)}
