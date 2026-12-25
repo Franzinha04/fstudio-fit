@@ -1,0 +1,116 @@
+{
+  "name": "Em casa",
+  "demo": true,
+  "exercises": [
+    {
+      "id": "squat",
+      "name": "Agachamento",
+      "muscles": "Glúteos e quadríceps",
+      "instructions": "Flexione joelhos e quadris e retorne em pé.",
+      "care": "Mantenha os calcanhares apoiados."
+    },
+    {
+      "id": "bridge",
+      "name": "Ponte de glúteos",
+      "muscles": "Glúteos e posteriores",
+      "instructions": "De costas no chão, dobre os joelhos e eleve o quadril.",
+      "care": "Evite arquear a lombar."
+    },
+    {
+      "id": "side",
+      "name": "Abdução lateral",
+      "muscles": "Glúteo médio",
+      "instructions": "Deite de lado, eleve a perna de cima e desça devagar.",
+      "care": "Evite girar o quadril."
+    },
+    {
+      "id": "wall",
+      "name": "Flexão na parede",
+      "muscles": "Peitoral e tríceps",
+      "instructions": "Apoie as mãos na parede, aproxime o peito e empurre.",
+      "care": "Use uma superfície estável."
+    },
+    {
+      "id": "bird",
+      "name": "Bird dog",
+      "muscles": "Abdômen e estabilizadores",
+      "instructions": "Em quatro apoios, estenda braço e perna opostos alternadamente.",
+      "care": "Evite rodar o tronco."
+    }
+  ],
+  "week": [
+    {
+      "name": "Glúteos e pernas",
+      "items": [
+        {
+          "id": "squat",
+          "sets": 2,
+          "reps": 10,
+          "rest": 45
+        },
+        {
+          "id": "bridge",
+          "sets": 2,
+          "reps": 10,
+          "rest": 45
+        },
+        {
+          "id": "side",
+          "sets": 2,
+          "reps": 10,
+          "rest": 45
+        }
+      ]
+    },
+    null,
+    {
+      "name": "Corpo inteiro",
+      "items": [
+        {
+          "id": "wall",
+          "sets": 2,
+          "reps": 10,
+          "rest": 45
+        },
+        {
+          "id": "squat",
+          "sets": 2,
+          "reps": 10,
+          "rest": 45
+        },
+        {
+          "id": "bird",
+          "sets": 2,
+          "reps": 10,
+          "rest": 45
+        }
+      ]
+    },
+    null,
+    {
+      "name": "Glúteos e pernas",
+      "items": [
+        {
+          "id": "squat",
+          "sets": 2,
+          "reps": 10,
+          "rest": 45
+        },
+        {
+          "id": "bridge",
+          "sets": 2,
+          "reps": 10,
+          "rest": 45
+        },
+        {
+          "id": "side",
+          "sets": 2,
+          "reps": 10,
+          "rest": 45
+        }
+      ]
+    },
+    null,
+    null
+  ]
+}
